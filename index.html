@@ -85,7 +85,7 @@ nav .links a:hover{background:#ffffff1a;color:#fff}
   <p class="lede">Click a project to see how it works, what I did, and what I learned.</p>
   <div class="pgrid">
     <a class="pcard" href="#otv">
-      <div class="pimg"><img src="otv-photo.jpg" alt="The OTV from above: motor driver, battery bag, wiring, and a front drive wheel wrapped in rubber bands"></div>
+      <div class="pimg"><img src="otv-photo.jpg" alt="The finished OTV held up: green 3D-printed tower and linear actuator, marker on top, wiring, battery bag, and rubber-banded front wheels"></div>
       <div class="pbody">
         <div class="tags"><span class="tag">Class project</span><span class="tag">ENES100</span><span class="tag">Team of 8</span></div>
         <h3>Over Terrain Vehicle</h3>
@@ -218,22 +218,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <h2>How it works</h2>
-    <div class="how">
-      <div><h3>The goal</h3><p>Drive itself from the landing zone to the mission site, read the data hidden in the pylon, then cross the obstacle field and get over the log to the finish, all with no one touching it.</p></div>
-      <div><h3>The design</h3><ul><li>8 × 10 in plywood base</li><li>Two 30 RPM gear motors drive the front wheels, with rubber bands on the tires for grip</li><li>Two omni wheels in back so it can turn in place</li><li>A 3D-printed tower holding a 100 mm linear actuator that lowers metal contact probes into the pylon</li><li>Ultrasonic sensor up front and a marker on top for the overhead camera</li><li>Arduino, L298N motor driver, and LiPo battery on board</li></ul></div>
-      <div><h3>My role</h3><ul><li>Modeled the vehicle in SolidWorks with the team</li><li>Helped choose the arm and wheel layout</li></ul></div>
-      <div><h3>What I learned</h3><ul><li>Taking a team of beginners from zero to a working robot</li><li>Designing around real limits: size, weight, and the parts we could get</li></ul></div>
-    </div>
-    <div class="photo">
-      <img src="otv-photo.jpg" alt="The real OTV from above: L298N motor driver, battery bag, wiring, and a front drive wheel wrapped in rubber bands" loading="lazy">
-      <p>The real OTV. The red board is the L298N motor driver, the silver bag holds the LiPo battery, and the rubber bands on the front tires give extra grip on the arena and the log.</p>
-    </div>
-  </div></section>
-
-  <section class="band dark"><div class="wrap">
-    <h2>Watch it run the course</h2>
+  <section class="band dark" style="padding-top:8px;border-top:1px solid #ffffff1a"><div class="wrap">
+    <h2 style="margin-top:24px">Watch it run the course</h2>
     <p class="lede">A simulation of one run on the arena: drive to the pylon, read its data, weave past the blocks, and climb the log.</p>
     <div class="stage" id="stageB" style="margin-top:22px">
       <div class="msg">Loading course…</div>
@@ -250,6 +236,20 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
       </div>
     </div>
     <p class="note">Course layout and route are based on photos and shown as one example run.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><h3>The goal</h3><p>Drive itself from the landing zone to the mission site, read the data hidden in the pylon, then cross the obstacle field and get over the log to the finish, all with no one touching it.</p></div>
+      <div><h3>The design</h3><ul><li>8 × 10 in plywood base</li><li>Two 30 RPM gear motors drive the front wheels, with rubber bands on the tires for grip</li><li>Two omni wheels in back so it can turn in place</li><li>A 3D-printed tower holding a 100 mm linear actuator that lowers metal contact probes into the pylon</li><li>Ultrasonic sensor up front and a marker on top for the overhead camera</li><li>Arduino, L298N motor driver, and LiPo battery on board</li></ul></div>
+      <div><h3>My role</h3><ul><li>Modeled the vehicle in SolidWorks with the team</li><li>Helped choose the arm and wheel layout</li></ul></div>
+      <div><h3>What I learned</h3><ul><li>Taking a team of beginners from zero to a working robot</li><li>Designing around real limits: size, weight, and the parts we could get</li></ul></div>
+    </div>
+    <div class="photo">
+      <img src="otv-photo.jpg" alt="The finished OTV: green 3D-printed tower and linear actuator, marker on top, wiring, battery bag, and rubber-banded front wheels" loading="lazy">
+      <p>The real OTV. The green tower holds the linear actuator and the taped metal probes, the marker rides on popsicle sticks up top, the red board is the L298N motor driver, the silver bag holds the LiPo battery, and rubber bands on the front tires add grip.</p>
+    </div>
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap next">
@@ -557,19 +557,38 @@ function buildOTV(parts){
   const clip=box(.016,.022,.014,M(0x2457d6,{roughness:.5}),g,-.1,BASET+.011,.097);
   /* wires */
   TAG='electronics';
-  const wc=[0xe53935,0xfdd835,0x1e88e5,0x43a047,0xfb8c00,0x8e24aa,0x111111,0xf5f5f5,0x6d4c41];
-  const pins=[[-.06,-.06],[-.03,-.065],[0,-.07],[.03,-.06],[.05,-.055],[-.08,-.05]].map(p=>new T3.Vector3(p[0],BASET+.009,p[1]));
-  const ends=[[.05,BASET+.012,.04],[.07,BASET+.012,.045],[-.074,BASET+.012,-.03],[-.06,BASET+.012,.012],[.128,BASEB-.002,0],[.105,.2,.024],[-.04,BASET+.012,.0],[.06,BASET+.012,.07],[-.1,BASET+.022,.097],[-.02,BASET+.07,.02]];
-  function wire(a,b,col,lift){const m1=a.clone().lerp(b,.33),m2=a.clone().lerp(b,.66);m1.y+=lift;m2.y+=lift*.8;m1.x+=(rnd()-.5)*.03;m2.z+=(rnd()-.5)*.03;
-    const cur=new T3.CatmullRomCurve3([a,m1,m2,b]);mesh(new T3.TubeGeometry(cur,30,.0013,5,false),M(col,{roughness:.45}),g);
-    [a,b].forEach(p=>box(.0028,.013,.0028,blk,g,p.x,p.y+.006,p.z))}
-  for(let i=0;i<18;i++){const a=pins[i%pins.length].clone();a.x+=(rnd()-.5)*.03;const e=ends[i%ends.length];wire(a,new T3.Vector3(e[0],e[1],e[2]),wc[i%wc.length],.03+rnd()*.07)}
-  wire(new T3.Vector3(ARMX-.005,.44,0),new T3.Vector3(.07,BASET+.012,.04),0xe53935,.06);
-  wire(new T3.Vector3(ARMX+.004,.44,0),new T3.Vector3(.074,BASET+.012,.036),0x111111,.07);
-  wire(new T3.Vector3(.05,BASET+.012,.07),new T3.Vector3(AXF,RF+.01,.04),0xe53935,.02);
-  wire(new T3.Vector3(.045,BASET+.012,-.04),new T3.Vector3(AXF,RF+.01,-.04),0xe53935,.02);
-  wire(new T3.Vector3(-.03,BASET+.07,.03),new T3.Vector3(.03,BASET+.012,.06),0xfb8c00,.05);
-  wire(new T3.Vector3(-.1,BASET+.022,.097),new T3.Vector3(-.06,BASET+.075,.03),0xfdd835,.05);
+  /* every wire follows a planned route between real parts, so none pass through the tower or actuator */
+  function wire(pts,col,ends){const v=pts.map(p=>new T3.Vector3(p[0],p[1],p[2]));
+    mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(v),Math.max(24,pts.length*10),.0013,5,false),M(col,{roughness:.45}),g);
+    if(ends!==false)[v[0],v[v.length-1]].forEach(p=>box(.0028,.012,.0028,blk,g,p.x,p.y+.005,p.z))}
+  const B=BASET;
+  /* Arduino to breadboard */
+  [[-.09,0xfdd835],[-.082,0x1e88e5],[-.074,0x43a047],[-.066,0xfb8c00],[-.058,0x8e24aa]].forEach(([x,c],i)=>
+    wire([[x,B+.012,-.032],[x+.006,B+.05+i*.006,-.045],[x+.03+i*.012,B+.03,-.058],[x+.04+i*.014,B+.01,-.06+i*.003]],c));
+  /* breadboard to L298N inputs */
+  [[.0,0xfdd835],[.008,0xfb8c00],[.016,0x43a047],[.024,0x1e88e5]].forEach(([x,c],i)=>
+    wire([[x,B+.01,-.05],[x+.008,B+.06+i*.005,-.01],[.04+i*.003,B+.04,.03],[.04+i*.003,B+.012,.044]],c));
+  /* front ultrasonic up over the front edge, beside the tower, to the breadboard */
+  [[0,0xe53935],[.004,0x111111],[.008,0x1e88e5],[.012,0x43a047]].forEach(([dz,c])=>
+    wire([[.12,BASEB-.004,.012+dz],[.136,B+.004,.034+dz],[.12,B+.05,.036+dz],[.066,B+.06,.03+dz],[.04,B+.04,-.01],[.03,B+.01,-.042+dz]],c));
+  /* actuator cable: off the top of the housing, back over the tower arm, down the side of the column to the motor driver */
+  [[.0,0xd32f2f],[.005,0x111111]].forEach(([dz,c])=>
+    wire([[ARMX,.428,dz],[ARMX-.008,.452,.006+dz],[.16,.4,.032+dz],[.12,.35,.034+dz],[.082,.3,.032+dz],[.078,.22,.032+dz],[.075,.14,.034+dz],[.07,B+.02,.04+dz],[.072,B+.011,.058+dz]],c));
+  /* motor driver to the two drive motors, over the front corners */
+  wire([[.074,B+.011,.07],[.1,B+.035,.085],[.13,B+.01,.09],[.132,BASEB-.01,.075],[.1,RF+.01,.037]],0xd32f2f);
+  wire([[.078,B+.011,.072],[.104,B+.03,.09],[.131,B+.008,.094],[.13,BASEB-.012,.07],[.096,RF+.008,.037]],0x6d4c41);
+  wire([[.074,B+.011,.042],[.06,B+.07,.0],[.07,B+.06,-.06],[.13,B+.01,-.085],[.132,BASEB-.01,-.075],[.1,RF+.01,-.037]],0xd32f2f);
+  wire([[.078,B+.011,.04],[.064,B+.065,-.002],[.074,B+.055,-.064],[.131,B+.008,-.09],[.13,BASEB-.012,-.07],[.096,RF+.008,-.037]],0x6d4c41);
+  /* battery to the motor driver through the white connector */
+  wire([[-.004,B+.008,.08],[.015,B+.025,.08],[.04,B+.03,.076],[.075,B+.011,.06]],0xd32f2f);
+  wire([[-.004,B+.008,.09],[.02,B+.022,.088],[.045,B+.026,.082],[.078,B+.011,.064]],0x111111);
+  wire([[-.03,B+.05,.093],[-.02,B+.03,.094],[-.012,B+.01,.088]],0xd32f2f,false);
+  /* rear blue clip to the Arduino, over the battery */
+  [[0,0xfdd835],[.003,0xfb8c00],[.006,0xe53935]].forEach(([dz,c])=>
+    wire([[-.1,B+.024,.094-dz],[-.1,B+.09,.08-dz],[-.07,B+.085,.04-dz],[-.06,B+.03,.02-dz],[-.06,B+.012,.016]],c));
+  /* Arduino power from the breadboard rail */
+  wire([[-.1,B+.012,.016],[-.11,B+.035,-.01],[-.09,B+.02,-.05],[-.08,B+.01,-.07]],0xd32f2f);
+  wire([[-.097,B+.012,.016],[-.106,B+.03,-.012],[-.085,B+.018,-.052],[-.074,B+.01,-.072]],0x111111);
   PARTS=null;TAG=null;
   return {g,wheels,rod,car};
 }
