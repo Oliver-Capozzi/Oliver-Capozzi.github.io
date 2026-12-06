@@ -159,7 +159,7 @@ nav .links a:hover{background:#ffffff1a;color:#fff}
 .plist{display:flex;flex-wrap:wrap;gap:8px}
 .plist button{font:600 14px Inter,sans-serif;color:#e6e6e6;background:#ffffff12;border:1px solid #ffffff2a;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
 .plist button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.info{background:#1d1d20;border:1px solid #ffffff22;border-radius:14px;padding:18px}
+.info{background:#1d1d20;border:1px solid #ffffff22;border-radius:14px;padding:18px;min-height:190px}
 .info h3{font-size:20px;margin-bottom:6px}
 .info p{margin:0;color:#cfcfcf;font-size:15px}
 .ctrl{background:#1d1d20;border:1px solid #ffffff22;border-radius:14px;padding:16px;display:grid;gap:12px}
@@ -203,9 +203,9 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
 
   <section class="band dark" style="padding-top:8px"><div class="wrap">
     <h2>Explore the OTV in 3D</h2>
-    <p class="lede">Drag to spin it, pinch or scroll to zoom. Pick a part to jump to it and see what it does.</p>
+    <p class="lede">Drag to spin it. Pinch, or click the model and scroll, to zoom. Pick a part to jump to it and see what it does.</p>
     <div class="viewer">
-      <div class="stage" id="stageA"><div class="msg">Loading 3D model…</div><div class="hint" id="hintA">Drag to rotate</div></div>
+      <div class="stage" id="stageA"><div class="msg">Loading 3D model…</div><div class="hint" id="hintA">Drag to rotate · click, then scroll to zoom</div></div>
       <div class="side">
         <div class="plist" id="plist" role="group" aria-label="OTV parts"></div>
         <div class="info" id="info"><h3>The whole OTV</h3><p>Pick a part above to zoom in on it.</p></div>
@@ -624,6 +624,7 @@ function initA(){
   const home={pos:new T3.Vector3(.62,.42,.58),tgt:new T3.Vector3(.02,.16,0)};
   camera.position.copy(home.pos);controls.target.copy(home.tgt);controls.minDistance=.12;controls.maxDistance=2.2;controls.maxPolarAngle=Math.PI*.49;
   controls.autoRotate=true;controls.autoRotateSpeed=1.4;controls.update();
+  controls.enableZoom=false;sA.addEventListener('pointerdown',()=>{controls.enableZoom=true});sA.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')controls.enableZoom=false});
   let fly=null;
   function flyTo(pos,tgt){fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,k:0}}
   const spinBtn=document.getElementById('spin');
