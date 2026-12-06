@@ -89,7 +89,7 @@ nav .links a:hover{background:#ffffff1a;color:#fff}
       <div class="pbody">
         <div class="tags"><span class="tag">Class project</span><span class="tag">ENES100</span><span class="tag">Team of 8</span></div>
         <h3>Over Terrain Vehicle</h3>
-        <p>An autonomous robot that crosses a rough course, finds a data pylon, and reads it with probes on a linear actuator. Includes a 3D model you can spin and explore.</p>
+        <p>An autonomous robot that crosses a rough course, picks up a puck from a data pylon with a linear actuator, and scans its way past obstacles. Includes a 3D model you can spin and explore.</p>
         <span class="go">View project</span>
       </div>
     </a>
@@ -197,7 +197,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
     <a class="back" href="#projects">← All projects</a>
     <div class="tags"><span class="tag">Class project</span><span class="tag">ENES100</span><span class="tag">Fall 2026</span></div>
     <h1>Over Terrain Vehicle</h1>
-    <p>For ENES100, our team of eight built an autonomous vehicle that drives itself across a 4 × 2 m arena, finds a data pylon, lowers metal probes into it to read its data, and gets past the obstacles to the finish.</p>
+    <p>For ENES100, our team of eight built an autonomous vehicle that drives itself across a 4 × 2 m arena, drives up to a data pylon, lowers a linear actuator into it to pick up the puck and read its data, then scans its way past the obstacles to the finish.</p>
     <div class="kf"><div><small>Course</small><b>ENES100</b></div><div><small>Mission</small><b>Data Extraction</b></div><div><small>Team</small><b>8 people</b></div><div><small>Tools</small><b>SolidWorks, Arduino</b></div></div>
   </div></header>
 
@@ -220,7 +220,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
 
   <section class="band dark" style="padding-top:8px;border-top:1px solid #ffffff1a"><div class="wrap">
     <h2 style="margin-top:24px">Watch it run the course</h2>
-    <p class="lede">A simulation of one run on the arena: drive to the pylon, read its data, weave past the blocks, and climb the log.</p>
+    <p class="lede">One run on the arena, using only straight moves and 90° turns: drive to the pylon, lower the actuator to pick up the puck and read the data, then turn right and drive forward. At each obstacle the ultrasonic sensor scans ahead: tall blocks mean shift to another lane, low rubble means drive right over it. Last comes the log.</p>
     <div class="stage" id="stageB" style="margin-top:22px">
       <div class="msg">Loading course…</div>
       <div class="hud"><div class="pill"><i></i><span id="status">Ready in the landing zone</span></div></div>
@@ -241,14 +241,14 @@ input[type=range]{width:100%;accent-color:var(--red);height:28px}
   <section class="band"><div class="wrap">
     <h2>How it works</h2>
     <div class="how">
-      <div><h3>The goal</h3><p>Drive itself from the landing zone to the mission site, read the data hidden in the pylon, then cross the obstacle field and get over the log to the finish, all with no one touching it.</p></div>
-      <div><h3>The design</h3><ul><li>8 × 10 in plywood base</li><li>Two 30 RPM gear motors drive the front wheels, with rubber bands on the tires for grip</li><li>Two omni wheels in back so it can turn in place</li><li>A 3D-printed tower holding a 100 mm linear actuator that lowers metal contact probes into the pylon</li><li>Ultrasonic sensor up front and a marker on top for the overhead camera</li><li>Arduino, L298N motor driver, and LiPo battery on board</li></ul></div>
+      <div><h3>The goal</h3><p>Drive itself from the landing zone to the pylon, pick up the puck and read its data, then get through the obstacle field and over the log to the finish, all with no one touching it.</p></div>
+      <div><h3>The design</h3><ul><li>8 × 10 in plywood base</li><li>Two 30 RPM gear motors drive the front wheels, with rubber bands on the tires for grip</li><li>Two omni wheels in back so it can turn in place</li><li>A 3D-printed tower holding a 100 mm linear actuator that lowers into the pylon to grab the puck</li><li>Ultrasonic sensor scans for obstacles: go around tall blocks, drive over low rubble</li><li>A marker on top for the overhead camera</li><li>Arduino, L298N motor driver, and LiPo battery on board</li></ul></div>
       <div><h3>My role</h3><ul><li>Modeled the vehicle in SolidWorks with the team</li><li>Helped choose the arm and wheel layout</li></ul></div>
       <div><h3>What I learned</h3><ul><li>Taking a team of beginners from zero to a working robot</li><li>Designing around real limits: size, weight, and the parts we could get</li></ul></div>
     </div>
     <div class="photo">
       <img src="otv-photo.jpg" alt="The finished OTV: green 3D-printed tower and linear actuator, marker on top, wiring, battery bag, and rubber-banded front wheels" loading="lazy">
-      <p>The real OTV. The green tower holds the linear actuator and the taped metal probes, the marker rides on popsicle sticks up top, the red board is the L298N motor driver, the silver bag holds the LiPo battery, and rubber bands on the front tires add grip.</p>
+      <p>The real OTV. The green tower holds the linear actuator and its taped metal clips, the marker rides on popsicle sticks up top, the red board is the L298N motor driver, the silver bag holds the LiPo battery, and rubber bands on the front tires add grip.</p>
     </div>
   </div></section>
 
@@ -340,7 +340,9 @@ function aruco(g,x,y,s,bits){g.fillStyle='#fff';g.fillRect(x-s*.62,y-s*.62,s*1.2
 const BITS=[[[0,1,1,0],[0,1,0,0],[1,1,1,0],[0,0,1,1]],[[1,0,0,1],[1,1,0,0],[0,1,1,1],[0,0,1,0]],[[0,0,1,1],[1,0,1,0],[1,1,0,0],[0,1,0,1]],[[1,1,0,0],[0,1,0,1],[1,0,0,1],[1,1,1,0]]];
 
 
-const HOLE={x:-1.45,z:-0.45},LAND={x:-1.45,z:0.55},LOGX=1.3,LOGR=0.055;
+const HOLE={x:-1.45,z:-0.45},LAND={x:-1.45,z:0.55},LOGX=1.3,LOGR=0.055,LANE_A=-.155,LANE_B=.4;
+/* three obstacles: two tall foam blocks and one low rubble pile you can drive over */
+const OBS=[{x:-.35,z:LANE_A,dx:.26,dz:.42,h:.25},{x:.5,z:LANE_B,dx:.26,dz:.42,h:.25},{x:.5,z:LANE_A,dx:.32,dz:.36,h:.04}];
 /* ---------- textures for the OTV ---------- */
 const plyTop=canvas(512,410,(g,w,h)=>{g.fillStyle='#e2c9a0';g.fillRect(0,0,w,h);
   for(let i=0;i<60;i++){g.strokeStyle='rgba(150,105,55,'+(.05+rnd()*.12)+')';g.lineWidth=.6+rnd()*1.8;g.beginPath();const y=rnd()*h;g.moveTo(0,y);
@@ -398,9 +400,13 @@ box(4.1,.07,.04,wood,scene,0,.035,-1.02);box(4.1,.07,.04,wood,scene,0,.035,1.02)
 box(.04,.07,2.08,wood,scene,-2.03,.035,0);box(.04,.07,2.08,wood,scene,2.03,.035,0);
 
 const foam=M(0xf0efe9,{roughness:1});
-function block(x,z){box(.42,.25,.26,foam,scene,x,.125,z);const h=mesh(new T3.TorusGeometry(.06,.004,6,20,Math.PI),M(0xdedbd0),scene,x,.25,z);h.rotation.y=Math.PI/2}
-block(-.45,.45);block(.35,-.35);
-[0,1,2].forEach(i=>box(.3-i*.07,.028,.12,foam,scene,.35,.014+i*.028,-.65));
+function block(o){box(o.dx,o.h,o.dz,foam,scene,o.x,o.h/2,o.z);const hd=mesh(new T3.TorusGeometry(.06,.004,6,20,Math.PI),M(0xdedbd0),scene,o.x,o.h,o.z);hd.rotation.y=Math.PI/2}
+block(OBS[0]);block(OBS[1]);
+{const R=OBS[2],ra=M(0xcfcac0,{roughness:1}),rb=M(0xa9a49a,{roughness:1});
+  box(R.dx,.01,R.dz,rb,scene,R.x,.005,R.z);
+  for(let i=0;i<90;i++){const u=rnd(),w=rnd(),px=R.x-R.dx/2+u*R.dx,pz=R.z-R.dz/2+w*R.dz;
+    const hh=R.h*Math.pow(Math.sin(Math.PI*u),.6)*(.55+.45*Math.sin(Math.PI*w)),r=.01+rnd()*.017;
+    const m=mesh(new T3.DodecahedronGeometry(r,0),rnd()<.5?ra:rb,scene,px,Math.max(r*.45,hh-r*.35),pz);m.scale.y=.6;m.rotation.set(rnd()*3,rnd()*3,rnd()*3)}}
 const log=cyl(LOGR,1.0,M(0x5b3d2c,{roughness:.95}),scene,LOGX,LOGR,-.5,28);log.rotation.x=Math.PI/2;
 const stain=M(0x6b3f27,{roughness:.6});
 [.06,.94].forEach(z=>{box(.02,.2,.14,stain,scene,LOGX,.1,z);box(.05,.03,.05,M(0x111111),scene,LOGX+.035,.015,z)});
@@ -426,8 +432,8 @@ let pylonDisplay;
   mesh(new T3.CylinderGeometry(.039,.039,H-.05,48,1,true),new T3.MeshStandardMaterial({color:0xc2513d,roughness:.35,metalness:.55,side:T3.BackSide}),pylon,0,.05+(H-.05)/2,0);
   [.075,.105,.128].forEach(y=>mesh(new T3.CylinderGeometry(.0386,.0386,.007,48,1,true),new T3.MeshStandardMaterial({color:0x101010,side:T3.BackSide}),pylon,0,y,0));
   const rim=mesh(new T3.RingGeometry(.039,PR,48),blk,pylon,0,H,0);rim.rotation.x=-Math.PI/2;
-  const floor=mesh(new T3.CircleGeometry(.039,40),M(0x161616),pylon,0,.05,0);floor.rotation.x=-Math.PI/2;
-  const dot=mesh(new T3.CircleGeometry(.024,40),M(0xe8463a,{roughness:.5}),pylon,0,.0505,0);dot.rotation.x=-Math.PI/2;
+  const floor=mesh(new T3.CircleGeometry(.039,40),M(0x161616),pylon,0,.06,0);floor.rotation.x=-Math.PI/2;
+  const dot=mesh(new T3.CircleGeometry(.024,40),M(0xe8463a,{roughness:.5}),pylon,0,.0605,0);dot.rotation.x=-Math.PI/2;
   pylonDisplay=mesh(new T3.PlaneGeometry(.013,.017),new T3.MeshBasicMaterial({map:dispOff}),pylon,-(PR+.0025),.022,0);pylonDisplay.rotation.y=-Math.PI/2;
   box(.002,.02,.016,M(0x000000),pylon,-(PR+.0012),.022,0).castShadow=false;
   const sw=new T3.Group();sw.rotation.y=Math.PI*.62;pylon.add(sw);
@@ -439,7 +445,7 @@ return {pylonDisplay,dispOn,dispOff};
 }
 /* ---------- the OTV (front = +x, meters) ---------- */
 const RF=0.06,RR=0.05,AXF=0.09,AXR=-0.11,TRACK=0.132,ARMX=0.185,BASEB=0.078,BASET=0.09;
-const FOOT0=0.177,EMAX=0.095;
+const FOOT0=0.177,EMAX=0.099;
 function buildOTV(parts){
   PARTS=parts||null;TAG='base';
   const g=new T3.Group();
@@ -616,9 +622,9 @@ const PARTINFO=[
   ['all','Whole OTV','The whole OTV','About 10 × 8 in at the base and about 17 in tall to the top of the actuator. Pick a part to zoom in on it.'],
   ['drive','Drive wheels','Front drive wheels','Two 30 RPM gear motors in white 3D-printed mounts turn the front wheels through brass axles. Rubber bands wrapped around the lugged tires add grip for climbing the log.'],
   ['omni','Omni wheels','Rear omni wheels','Two free-spinning omni wheels held in purple 3D-printed brackets on threaded rod. Their small side rollers let the OTV turn in place while the front wheels steer.'],
-  ['actuator','Actuator + probes','Linear actuator and probes','A DC House mini linear actuator with 100 mm of travel. It pushes a green carriage down into the pylon, where curled metal contact probes touch the copper lining to read the data. Try the slider.'],
-  ['tower','Tower','3D-printed tower','The green printed tower sits at the front edge. Its top arm holds the actuator out past the base so the probes can drop straight into the pylon, and it carries the marker up high.'],
-  ['sensor','Ultrasonic sensor','Front ultrasonic sensor','An ultrasonic sensor in a white printed holder under the front edge. It measures the distance to whatever is in front of the OTV.'],
+  ['actuator','Actuator arm','Linear actuator arm','A DC House mini linear actuator with 100 mm of travel. It pushes a green carriage with curled metal clips straight down into the pylon to grab the puck, then lifts it back out. Try the slider.'],
+  ['tower','Tower','3D-printed tower','The green printed tower sits at the front edge. Its top arm holds the actuator out past the base so the carriage can drop straight into the pylon, and it carries the marker up high.'],
+  ['sensor','Ultrasonic sensor','Front ultrasonic sensor','An ultrasonic sensor in a white printed holder under the front edge. It scans ahead so the OTV can stop before an obstacle and decide whether to go around it or over it.'],
   ['marker','Marker','Marker on top','A printed marker on popsicle sticks. The arena’s overhead camera reads it to track where the OTV is and which way it is facing.'],
   ['electronics','Electronics','Electronics','An Arduino runs the code, an L298N motor driver (red board, black heat sink) powers the motors, and a breadboard with jumper wires ties it all together.'],
   ['battery','Battery','LiPo battery','A LiPo battery inside a fire-safe bag powers the motors and the actuator. A blue printed clip holds its connector at the back edge.'],
@@ -693,40 +699,64 @@ function initB(){
   const {pylonDisplay,dispOn,dispOff}=buildArena(scene);
   const otv=buildOTV();otv.g.rotation.order='YZX';scene.add(otv.g);
 
-/* ---------- route ---------- */
-const steps=[];
-const stopAt=(h)=>({x:HOLE.x-ARMX*Math.cos(h),z:HOLE.z-ARMX*Math.sin(h)});
-const H0=-Math.PI/2,S0=stopAt(H0);
-const cur={x:S0.x,z:LAND.z,h:H0,e:0,lit:false};
-const norm=a=>((a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
-const add=s=>{s.s0=Object.assign({},cur);steps.push(s)};
-function wait(d,label,lit){add({type:'wait',d,label});if(lit!==undefined)cur.lit=lit}
-function turnTo(h,label){const dh=norm(h-cur.h);if(Math.abs(dh)<1e-3)return;add({type:'turn',dh,d:Math.abs(dh)/1.2+.15,label});cur.h+=dh}
-function drive(x,z,label){add({type:'drive',x1:x,z1:z,d:Math.hypot(x-cur.x,z-cur.z)/.22+.35,label});cur.x=x;cur.z=z}
-function goTo(x,z,label){turnTo(Math.atan2(z-cur.z,x-cur.x),label);drive(x,z,label)}
-function arm(e,d,label){add({type:'arm',e1:e,d,label});cur.e=e}
-wait(1.4,'Ready in the landing zone');
-drive(S0.x,S0.z,'Driving to the data pylon');
-wait(.5,'Lining the probes up over the pylon');
-arm(EMAX,2.1,'Lowering the probes into the pylon');
-wait(.3,'Reading data from the pylon',true);
-wait(2,'Data read: the pylon shows 7');
-arm(0,1.5,'Raising the arm');
-drive(S0.x,S0.z+.16,'Backing away from the pylon');
-goTo(-.8,0,'Heading for the obstacles');
-goTo(.75,0,'Driving between the blocks');
-goTo(1.0,-.5,'Lining up with the log');
-turnTo(0,'Lining up with the log');
-drive(1.72,-.5,'Climbing over the log');
-wait(3.2,'Goal reached: mission complete');
-const total=steps.reduce((a,s)=>a+s.d,0);
-const ease=k=>k<.5?2*k*k:1-2*(1-k)*(1-k);
-function poseAt(t){let acc=0;for(let i=0;i<steps.length;i++){const s=steps[i];
-  if(t<acc+s.d||i===steps.length-1){const k=Math.min(1,Math.max(0,(t-acc)/s.d)),e=ease(k),a=s.s0,p={x:a.x,z:a.z,h:a.h,e:a.e,lit:a.lit,label:s.label};
-    if(s.type==='turn')p.h=a.h+s.dh*e;else if(s.type==='drive'){p.x=a.x+(s.x1-a.x)*e;p.z=a.z+(s.z1-a.z)*e}else if(s.type==='arm')p.e=a.e+(s.e1-a.e)*e;
-    if(s.label.indexOf('Reading')===0||s.label.indexOf('Data read')===0)p.lit=true;return p}
-  acc+=s.d}}
-function lift(px,pz,Rw){if(pz<-1||pz>0)return 0;const d=Math.abs(px-LOGX),Rr=Rw+LOGR;if(d>=Rr)return 0;return Math.max(0,LOGR+Math.sqrt(Rr*Rr-d*d)-Rw)}
+/* ---------- route: straight lines and 90° turns only ---------- */
+  const steps=[];
+  const H0=-Math.PI/2,S0={x:HOLE.x,z:HOLE.z+ARMX};
+  const cur={x:S0.x,z:LAND.z,h:H0,e:0};
+  let clock=0;
+  const norm=a=>((a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+  const add=s=>{s.s0=Object.assign({},cur);s.t0=clock;clock+=s.d;steps.push(s)};
+  function wait(d,label,o){add(Object.assign({type:'wait',d,label},o||{}))}
+  function turnTo(h,label){const dh=norm(h-cur.h);if(Math.abs(dh)<1e-3)return;add({type:'turn',dh,d:Math.abs(dh)/1.1+.25,label});cur.h+=dh}
+  function drive(x,z,label,o){add(Object.assign({type:'drive',x1:x,z1:z,d:Math.hypot(x-cur.x,z-cur.z)/.2+.4,label},o||{}));cur.x=x;cur.z=z}
+  function arm(e,d,label,o){add(Object.assign({type:'arm',e1:e,d,label},o||{}));cur.e=e}
+  const CLOSE={cam:'close'};
+  const STOP=OB=>OB.x-OB.dx/2-.3;          /* stop about 9 cm before the obstacle, measured from the arm */
+  wait(1.4,'Ready in the landing zone');
+  drive(S0.x,S0.z,'Driving forward to the pylon');
+  wait(.6,'Lining the arm up over the pylon',CLOSE);
+  arm(EMAX,2.6,'Lowering the linear actuator into the pylon',CLOSE);
+  wait(.9,'Grabbing the puck',CLOSE);
+  const T_GRAB=clock-.45;
+  wait(1.8,'Scanning the data: the pylon reads 7',Object.assign({lit:true},CLOSE));
+  arm(0,2.2,'Lifting the puck out of the pylon',Object.assign({lit:true},CLOSE));
+  wait(.9,'Puck picked up',Object.assign({lit:true},CLOSE));
+  drive(S0.x,LANE_A,'Backing away from the pylon',{lit:true});
+  turnTo(0,'Turning right');
+  drive(STOP(OBS[0]),LANE_A,'Driving forward');
+  wait(1.8,'Obstacle ahead: block is too tall to drive over',{beam:'red'});
+  turnTo(Math.PI/2,'Turning right to find an open lane');
+  drive(cur.x,LANE_B,'Moving over to the open lane');
+  turnTo(0,'Turning left to face forward');
+  drive(STOP(OBS[1]),LANE_B,'Driving forward');
+  wait(1.8,'Obstacle ahead: block is too tall to drive over',{beam:'red'});
+  turnTo(-Math.PI/2,'Turning left toward the rubble lane');
+  drive(cur.x,LANE_A,'Moving over to the rubble lane');
+  turnTo(0,'Turning right to face forward');
+  wait(1.6,'Rubble ahead: low enough to drive over',{beam:'green'});
+  drive(LOGX-.42,LANE_A,'Driving forward');
+  wait(1.2,'Log ahead: climbing over',{beam:'green'});
+  drive(1.72,LANE_A,'Climbing over the log');
+  wait(3.2,'Goal reached with the puck: mission complete');
+  const total=clock;
+  const ease=k=>k<.5?2*k*k:1-2*(1-k)*(1-k);
+  function poseAt(t){for(let i=0;i<steps.length;i++){const s=steps[i];
+    if(t<s.t0+s.d||i===steps.length-1){const k=Math.min(1,Math.max(0,(t-s.t0)/s.d)),e=ease(k),a=s.s0,p={x:a.x,z:a.z,h:a.h,e:a.e,label:s.label,lit:!!s.lit,beam:s.beam,cam:s.cam,k};
+      if(s.type==='turn')p.h=a.h+s.dh*e;else if(s.type==='drive'){p.x=a.x+(s.x1-a.x)*e;p.z=a.z+(s.z1-a.z)*e}else if(s.type==='arm')p.e=a.e+(s.e1-a.e)*e;
+      if(t>T_GRAB+2)p.lit=true;return p}}}
+  function lift(px,pz,Rw){
+    let h=0;
+    if(pz>-1&&pz<0){const d=Math.abs(px-LOGX),Rr=Rw+LOGR;if(d<Rr)h=Math.max(h,LOGR+Math.sqrt(Rr*Rr-d*d)-Rw)}
+    const R2=OBS[2];if(Math.abs(pz-R2.z)<R2.dz/2+.02&&Math.abs(px-R2.x)<R2.dx/2){const u=(px-(R2.x-R2.dx/2))/R2.dx;h=Math.max(h,R2.h*Math.pow(Math.sin(Math.PI*u),.6)+.004*Math.sin(px*95))}
+    return Math.max(0,h)}
+
+  /* puck: sits in the pylon until the carriage grabs it, then rides under the carriage */
+  const puck=new T3.Group();scene.add(puck);
+  cyl(.021,.012,M(0x161616,{roughness:.4}),puck,0,0,0,32);cyl(.012,.0125,M(0x2a2a2a,{roughness:.3,metalness:.4}),puck,0,0,0,24);
+  const PUCK_REST=new T3.Vector3(HOLE.x,.067,HOLE.z),pv=new T3.Vector3();
+  /* ultrasonic scan beam */
+  const beamMat=new T3.MeshBasicMaterial({color:0xff3344,transparent:true,opacity:.25,depthWrite:false});
+  const beam=new T3.Mesh(new T3.ConeGeometry(.07,.34,28,1,true),beamMat);beam.rotation.z=Math.PI/2;beam.position.set(.146+.17,BASEB-.013,0);beam.visible=false;otv.g.add(beam);
 
 /* ---------- views ---------- */
 let view='chase',snap=true;
@@ -740,23 +770,21 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 setView('chase');
 function setFov(f){if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}}
 function camFollow(p,y,dt){
-  if(view==='chase'){const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.5,lz=-.46;
-    want.set(p.x+lx*c-lz*s,.36+y,p.z+lx*s+lz*c);
-    camera.position.lerp(want,snap?1:1-Math.exp(-dt*2.6));
-    tmp.set(p.x+.1*c,.14+y,p.z+.1*s);look.lerp(tmp,snap?1:1-Math.exp(-dt*4));camera.lookAt(look);setFov(42)}
+  if(view==='chase'){
+    if(p.cam==='close'){want.set(HOLE.x-.34,.3,HOLE.z+.2);tmp.set(HOLE.x,.13,HOLE.z)}
+    else{const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.62,lz=-.5;want.set(p.x+lx*c-lz*s,.42+y,p.z+lx*s+lz*c);tmp.set(p.x+.15*c,.13+y,p.z+.15*s)}
+    camera.position.lerp(want,snap?1:1-Math.exp(-dt*2.2));look.lerp(tmp,snap?1:1-Math.exp(-dt*3.2));camera.lookAt(look);setFov(42)}
   else if(view==='top'){const f=50,tf=Math.tan(f*Math.PI/360),hgt=Math.max(2.25/(tf*camera.aspect),1.2/tf);
     camera.position.set(0,hgt,0.0001);camera.lookAt(0,0,0);setFov(f)}
   else setFov(42);
   snap=false}
-
-
 
   const statusEl=document.getElementById('status'),barEl=document.getElementById('bar'),playBtn=document.getElementById('play');
   let t=0,playing=true,prev=null,lastLabel='',lastLit=null;
   playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play'});
   document.getElementById('restart').addEventListener('click',()=>{t=0;prev=null;playing=true;playBtn.textContent='Pause';snap=true});
   v.tick=dt=>{
-    if(playing){t+=dt;if(t>total){t=0;prev=null}}
+    if(playing){t+=dt;if(t>total){t=0;prev=null;snap=true}}
     const p=poseAt(t),c=Math.cos(p.h),s=Math.sin(p.h);
     const hf=lift(p.x+AXF*c,p.z+AXF*s,RF),hr=lift(p.x+AXR*c,p.z+AXR*s,RR);
     const pitch=Math.atan2(hf-hr,AXF-AXR),y=hr+(hf-hr)*(-AXR/(AXF-AXR));
@@ -764,9 +792,14 @@ function camFollow(p,y,dt){
     if(prev){const ds=(p.x-prev.x)*c+(p.z-prev.z)*s,dh=norm(p.h-prev.h);otv.wheels.forEach(wh=>{wh.w.rotation.z-=(ds+dh*TRACK*wh.side)/wh.w.position.y})}
     prev=p;
     const footY=FOOT0-p.e,len=.184-(footY+.004);otv.car.position.y=footY;otv.rod.scale.y=Math.max(.002,len);otv.rod.position.y=.184-Math.max(.002,len)/2;
+    otv.g.updateMatrixWorld(true);
+    if(t>=T_GRAB){pv.set(0,-.0115,0);otv.car.localToWorld(pv);puck.position.copy(pv);puck.rotation.set(0,-p.h,pitch)}else{puck.position.copy(PUCK_REST);puck.rotation.set(0,0,0)}
+    beam.visible=!!p.beam;if(p.beam){beamMat.color.setHex(p.beam==='red'?0xff3344:0x2ee66b);beamMat.opacity=.16+.14*Math.abs(Math.sin(t*6))}
     const lit=!!p.lit&&t<total-.05;
     if(lit!==lastLit){pylonDisplay.material.map=lit?dispOn:dispOff;pylonDisplay.material.needsUpdate=true;lastLit=lit}
-    const label=hf>.003||hr>.003?'Climbing over the log':p.label;
+    let label=p.label;
+    const onLog=Math.abs(p.x-LOGX)<.3&&p.z<0&&(hf>.003||hr>.003),onRub=!onLog&&(hf>.003||hr>.003);
+    if(onLog)label='Climbing over the log';else if(onRub)label='Driving over the rubble';
     if(label!==lastLabel){statusEl.textContent=label;lastLabel=label}
     barEl.style.width=(t/total*100).toFixed(1)+'%';
     camFollow(p,y,dt);
