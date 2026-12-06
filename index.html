@@ -755,8 +755,8 @@ function initB(){
   cyl(.025,.012,M(0x161616,{roughness:.4}),puck,0,0,0,32);cyl(.0253,.003,M(0xf2f2f2,{roughness:.5}),puck,0,0,0,32);cyl(.012,.0125,M(0x3a3a3a,{roughness:.3,metalness:.4}),puck,0,0,0,24);
   const PUCK_REST=new T3.Vector3(HOLE.x,.067,HOLE.z),pv=new T3.Vector3();
   /* ultrasonic scan beam */
-  const beamMat=new T3.MeshBasicMaterial({color:0xff3344,transparent:true,opacity:.25,depthWrite:false});
-  const beam=new T3.Mesh(new T3.ConeGeometry(.07,.34,28,1,true),beamMat);beam.rotation.z=Math.PI/2;beam.position.set(.146+.17,BASEB-.013,0);beam.visible=false;otv.g.add(beam);
+  const beamMat=new T3.MeshBasicMaterial({color:0xff3344,transparent:true,opacity:.4,depthWrite:false,side:T3.DoubleSide});
+  const beam=new T3.Mesh(new T3.ConeGeometry(.1,.3,32,1,true),beamMat);beam.rotation.z=Math.PI/2;beam.position.set(.146+.15,BASEB-.005,0);beam.renderOrder=2;beam.visible=false;otv.g.add(beam);
 
 /* ---------- views ---------- */
 let view='chase',snap=true;
@@ -772,7 +772,7 @@ function setFov(f){if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix
 function camFollow(p,y,dt){
   if(view==='chase'){
     if(p.cam==='close'){want.set(HOLE.x-.44,.24,HOLE.z-.07);tmp.set(HOLE.x,.13,HOLE.z+.03)}
-    else{const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.62,lz=-.5;want.set(p.x+lx*c-lz*s,.42+y,p.z+lx*s+lz*c);tmp.set(p.x+.15*c,.13+y,p.z+.15*s)}
+    else{const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.58,lz=-.3;want.set(p.x+lx*c-lz*s,.62+y,p.z+lx*s+lz*c);tmp.set(p.x+.15*c,.13+y,p.z+.15*s)}
     camera.position.lerp(want,snap?1:1-Math.exp(-dt*2.2));look.lerp(tmp,snap?1:1-Math.exp(-dt*3.2));camera.lookAt(look);setFov(42)}
   else if(view==='top'){const f=50,tf=Math.tan(f*Math.PI/360),hgt=Math.max(2.25/(tf*camera.aspect),1.2/tf);
     camera.position.set(0,hgt,0.0001);camera.lookAt(0,0,0);setFov(f)}
@@ -794,7 +794,7 @@ function camFollow(p,y,dt){
     const footY=FOOT0-p.e,len=.184-(footY+.004);otv.car.position.y=footY;otv.rod.scale.y=Math.max(.002,len);otv.rod.position.y=.184-Math.max(.002,len)/2;
     otv.g.updateMatrixWorld(true);
     if(t>=T_GRAB){pv.set(0,-.0115,0);otv.car.localToWorld(pv);puck.position.copy(pv);puck.rotation.set(0,-p.h,pitch)}else{puck.position.copy(PUCK_REST);puck.rotation.set(0,0,0)}
-    beam.visible=!!p.beam;if(p.beam){beamMat.color.setHex(p.beam==='red'?0xff3344:0x2ee66b);beamMat.opacity=.16+.14*Math.abs(Math.sin(t*6))}
+    beam.visible=!!p.beam;if(p.beam){beamMat.color.setHex(p.beam==='red'?0xff3344:0x2ee66b);beamMat.opacity=.32+.25*Math.abs(Math.sin(t*6))}
     const lit=!!p.lit&&t<total-.05;
     if(lit!==lastLit){pylonDisplay.material.map=lit?dispOn:dispOff;pylonDisplay.material.needsUpdate=true;lastLit=lit}
     let label=p.label;
