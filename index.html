@@ -4,282 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oliver Capozzi | Engineering</title>
+<meta name="description" content="Oliver Capozzi, mechanical engineering student at the University of Maryland. Projects: ENES100 Over Terrain Vehicle and a CAD light switch with angle limits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, clean, a freshman who builds things. IDEA: an engineering drawing sheet with a Maryland title block.
-   PICTURE: his OTV drawn as a CAD-style line drawing with dimensions. COLOUR: Maryland red, black, white, a gold accent.
-   TYPE: Space Grotesk headings, Inter body. LAYOUT: full-width bands, nav to footer, cards that open for details. */
+/* VOICE: confident, clean, a freshman who builds things. IDEA: a project binder: cover page, then a tab for each project.
+   PICTURE: the real OTV as a 3D model you can turn and inspect. COLOUR: Maryland red, black, white, a gold accent.
+   TYPE: Space Grotesk headings, Inter body. LAYOUT: short intro, two big project boxes, one page per project. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5a5a5a,#a9a9ad);--line:light-dark(#e4e4e4,#2a2a2e);--panel:light-dark(#f5f5f3,#18181b);--red:#e21833;--gold:#ffd200;--dark:#141414}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--soft);max-width:62ch;margin:12px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;cursor:pointer;font-size:16px;background:none;color:inherit}
+.lede{color:var(--soft);max-width:62ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:light-dark(#fde7ea,#3a1218);color:light-dark(#b0102a,#ff8a9a)}
+.tag.p{background:light-dark(#fff6cc,#332b00);color:light-dark(#7a6000,#ffd200)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:10;background:var(--dark);color:#fff;border-bottom:4px solid var(--red)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:60px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;border-bottom:4px solid var(--red)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);min-height:60px;flex-wrap:wrap}
 .logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
 .logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--red);border-radius:8px;font-size:15px}
-nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links{display:flex;gap:2px;flex-wrap:wrap}
 nav .links a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;color:#ddd}
 nav .links a:hover{background:#ffffff1a;color:#fff}
-@media(max-width:640px){nav .links{width:100%;justify-content:space-between;padding-bottom:8px}nav .links a{padding:8px 4px}}
 </style>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><b>OC</b>Oliver Capozzi</a>
-  <div class="links"><a href="#sim">Simulation</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="logo" href="#"><b>OC</b>Oliver Capozzi</a>
+  <div class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 </div></nav>
 
+<!-- ================= HOME ================= -->
+<main id="home">
 <style>
 .hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:32px 32px}
 .hero .wrap{position:relative}
-.hero{padding-bottom:clamp(20px,3vw,36px)}
-.hero h1{font-size:clamp(40px,6vw,68px)}
-.hero h1 span{display:block;color:var(--gold);font-size:.42em;font-weight:600;margin-top:14px;line-height:1.25}
-.hero p{color:#cfcfcf;font-size:17px;max-width:52ch;margin:20px 0 28px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn:not(.main){color:#fff}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{display:block;color:var(--gold);font-size:.4em;font-weight:600;margin-top:12px;line-height:1.25}
+.hero p{color:#d2d2d2;font-size:17px;max-width:60ch;margin:18px 0 0}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
 .facts li{font-size:14px;padding:6px 12px;border:1px solid #ffffff33;border-radius:999px;color:#e8e8e8}
 </style>
-<header class="hero band" id="top"><div class="wrap">
-  <div>
-    <h1>Oliver Capozzi<span>Mechanical Engineering, University of Maryland</span></h1>
-    <p>I'm a first-year mechanical engineer who likes turning ideas into real parts. I design in CAD, prototype with 3D printing, and love seeing a part go from screen to real life. I'm looking for a summer internship where I can design, build, and learn fast.</p>
-    <div class="ctas"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
-    <ul class="facts"><li>Class of 2030</li><li>Cranford, NJ</li><li>Open to Summer 2027 internships</li></ul>
-  </div>
+<header class="hero band"><div class="wrap">
+  <h1>Oliver Capozzi<span>Mechanical Engineering, University of Maryland</span></h1>
+  <p>I'm a first-year mechanical engineer who likes turning ideas into real parts. I design in CAD, prototype with 3D printing, and love seeing something go from the screen to the workbench. I'm looking for a summer internship where I can design, build, and learn fast.</p>
+  <ul class="facts"><li>Class of 2030</li><li>Cranford, NJ</li><li>Open to Summer 2027 internships</li></ul>
 </div></header>
 
 <style>
-#sim{background:var(--dark);color:#fff;padding-top:clamp(12px,2vw,24px)}
-#sim .lede{color:#cfcfcf}
-.stage{position:relative;margin-top:28px;height:clamp(340px,56vw,640px);border-radius:16px;overflow:hidden;background:#dfe2e5;border:1px solid #ffffff22}
-.stage canvas{display:block;width:100%;height:100%}
-.stage .msg{position:absolute;inset:0;display:grid;place-items:center;color:#333;font-weight:600;text-align:center;padding:20px}
-.hud{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:center;pointer-events:none}
-.pill{background:#141414e6;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;max-width:100%}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--red);width:0}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-.ctl .btn{color:#fff;min-height:44px}
-.seg{display:flex;border:2px solid #ffffff55;border-radius:999px;overflow:hidden;margin-left:auto}
-.seg button{background:none;border:0;color:#ddd;font:600 15px Inter,sans-serif;padding:0 16px;min-height:42px;cursor:pointer}
-.seg button[aria-pressed=true]{background:#fff;color:#141414}
-@media(max-width:600px){.seg{margin-left:0;width:100%}.seg button{flex:1;padding:0 6px}}
-.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 24px;margin:28px 0 0;padding:0;list-style:none}
-.parts li{display:flex;gap:12px;align-items:flex-start;color:#cfcfcf;font-size:15px}
-.parts b{color:#fff;display:block}
-.parts span{width:14px;height:14px;border-radius:4px;flex:none;margin-top:5px}
-</style>
-<section class="band" id="sim"><div class="wrap">
-  <h2>Watch my OTV run the course</h2>
-  <p class="lede">A 3D model of my ENES100 Over Terrain Vehicle and its arena, built from photos of the real robot. It drives to the pylon, lowers its probes inside to read the data, weaves past the blocks, and climbs over the log. Switch to Orbit to drag and look around.</p>
-  <div class="stage" id="stage">
-    <div class="msg">Loading 3D model…</div>
-    <div class="hud"><div class="pill"><i></i><span id="status">Ready in the landing zone</span></div></div>
-    <div class="bar" id="bar"></div>
-  </div>
-  <div class="ctl">
-    <button class="btn main" id="play" type="button">Pause</button>
-    <button class="btn" id="restart" type="button">Restart</button>
-    <div class="seg" role="group" aria-label="Camera view">
-      <button type="button" data-v="chase" aria-pressed="true">Follow</button>
-      <button type="button" data-v="orbit" aria-pressed="false">Orbit</button>
-      <button type="button" data-v="top" aria-pressed="false">Overhead camera</button>
-    </div>
-  </div>
-  <ul class="parts">
-    <li><span style="background:#2e9e4a"></span><div><b>3D-printed tower</b>Holds the linear actuator and the marker up high.</div></li>
-    <li><span style="background:#c9ccd0"></span><div><b>Linear actuator arm</b>A 100 mm stroke actuator lowers metal contact probes into the pylon.</div></li>
-    <li><span style="background:#1b1b1b"></span><div><b>Two driven front wheels</b>30 RPM gear motors in white printed mounts, with rubber bands on the tires for grip.</div></li>
-    <li><span style="background:#9a9a9a"></span><div><b>Two omni wheels in back</b>Roll sideways so the OTV can turn in place.</div></li>
-    <li><span style="background:#e8463a"></span><div><b>The pylon</b>The mission target. Its display shows a digit once the probes read it.</div></li>
-    <li><span style="background:#ffffff"></span><div><b>Marker on top</b>Lets the overhead camera track where the OTV is.</div></li>
-    <li><span style="background:#d23a2f"></span><div><b>Electronics</b>Arduino, motor driver, breadboard, and a LiPo battery in a safety bag.</div></li>
-  </ul>
-  <p class="note" style="color:#9a9a9a">Course layout and route are based on photos and shown as one example run.</p>
-</div></section>
-
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:36px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.shot{aspect-ratio:16/10;background:#1b1b1e;position:relative;display:grid;place-items:center}
-.shot svg{width:78%;height:auto}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot small{position:absolute;bottom:10px;right:12px;font-size:12px;color:#aaa;background:#000a;padding:3px 8px;border-radius:6px}
-.body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:light-dark(#fde7ea,#3a1218);color:light-dark(#b0102a,#ff8a9a)}
-.tag.p{background:light-dark(#fff6cc,#332b00);color:light-dark(#7a6000,#ffd200)}
-.card h3{font-size:24px}
-.card p{margin:0;color:var(--soft)}
-.tools{font-size:14px;color:var(--soft)}
-.tools b{color:var(--ink)}
-details{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
-summary{cursor:pointer;font-weight:600;color:var(--red);min-height:32px;list-style:none;display:flex;align-items:center;gap:8px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px}
-details[open] summary::after{content:"−"}
-details h4{margin:14px 0 4px;font-size:15px}
-details ul{margin:4px 0 0;padding-left:20px;color:var(--soft)}
-.soon{border-style:dashed;justify-content:center;text-align:center;padding:36px 24px;gap:10px;align-items:center}
-.soon .plus{width:56px;height:56px;border-radius:50%;border:2px dashed var(--soft);display:grid;place-items:center;font-size:28px;color:var(--soft)}
-.note{font-size:13px;color:var(--soft);margin-top:20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:28px}
+.pcard{display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px #0008;border-color:var(--red)}
+.pimg{aspect-ratio:16/10;background:#1b1b1e;position:relative;overflow:hidden}
+.pimg img,.pimg svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard h3{font-size:clamp(24px,2.6vw,30px)}
+.pcard p{margin:0;color:var(--soft)}
+.go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--red);display:flex;align-items:center;gap:8px}
+.go::after{content:"→";transition:transform .2s}
+.pcard:hover .go::after{transform:translateX(4px)}
+.more{margin-top:18px;font-size:14px;color:var(--soft)}
 </style>
 <section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="lede">Things I've designed and built, in class and on my own. Open any project to see my role, how it works, and what I learned.</p>
-  <div class="cards">
-
-    <article class="card">
-      <div class="shot">
-        <img src="otv-photo.jpg" alt="The OTV from above: motor driver, battery bag, wiring, and a front drive wheel wrapped in rubber bands" loading="lazy">
-      </div>
-      <div class="body">
+  <p class="lede">Click a project to see how it works, what I did, and what I learned.</p>
+  <div class="pgrid">
+    <a class="pcard" href="#otv">
+      <div class="pimg"><img src="otv-photo.jpg" alt="The OTV from above: motor driver, battery bag, wiring, and a front drive wheel wrapped in rubber bands"></div>
+      <div class="pbody">
         <div class="tags"><span class="tag">Class project</span><span class="tag">ENES100</span><span class="tag">Team of 8</span></div>
         <h3>Over Terrain Vehicle</h3>
-        <p>An autonomous vehicle built to cross a rough course, find a pylon, and read its data for the Data Extraction mission.</p>
-        <div class="tools"><b>Tools:</b> SolidWorks, 3D printing, Arduino, motors, linear actuator</div>
-        <a href="#sim" style="font-weight:600;color:var(--red)">Watch the 3D simulation →</a>
-        <details><summary>Project details</summary>
-          <h4>The goal</h4><p>Build a small vehicle that drives itself across uneven terrain and completes the Data Extraction mission.</p>
-          <h4>The design</h4><ul><li>8 × 10 in wooden base, light and easy to change</li><li>Two motor-driven front wheels for power and steering, with rubber bands on the tires for grip</li><li>Two free-spinning omni wheels in the back so the OTV can turn smoothly</li><li>A 3D-printed tower holding a vertical linear actuator that lowers metal contact probes into the data pylon</li><li>A marker on top so the arena's overhead camera can track the OTV</li><li>Ultrasonic sensor at the front, plus an Arduino, L298N motor driver, and LiPo battery on board</li></ul>
-          <h4>My role</h4><ul><li>Modeled the vehicle in SolidWorks with the team</li><li>Helped choose the arm and wheel layout</li></ul>
-          <h4>What I learned</h4><ul><li>How to take a team of beginners from zero to a working robot</li><li>Designing around real limits: size, weight, and parts we could get</li></ul>
-        </details>
+        <p>An autonomous robot that crosses a rough course, finds a data pylon, and reads it with probes on a linear actuator. Includes a 3D model you can spin and explore.</p>
+        <span class="go">View project</span>
       </div>
-    </article>
-
-    <article class="card">
-      <div class="shot">
-        <svg viewBox="0 0 300 180"><rect x="105" y="25" width="90" height="135" rx="10" fill="#f2f2f2" stroke="#fff"/><rect x="133" y="62" width="34" height="58" rx="6" fill="#d4d4d8"/><g transform="rotate(-22 150 91)"><rect x="141" y="50" width="18" height="44" rx="6" fill="#e21833" stroke="#fff"/></g><path d="M150 91 L122 30" stroke="#ffd200" stroke-width="2" stroke-dasharray="4 3"/><path d="M150 91 L178 30" stroke="#ffd200" stroke-width="2" stroke-dasharray="4 3"/><path d="M128 46 A50 50 0 0 1 172 46" fill="none" stroke="#ffd200" stroke-width="2.5"/><text x="200" y="42" fill="#ffd200" font-size="14" font-family="Inter" font-weight="600">± limit</text></svg>
-        <small>Add CAD screenshot</small>
+    </a>
+    <a class="pcard" href="#light-switch">
+      <div class="pimg">
+        <svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#1b1b1e"/>
+          <g stroke="#ffffff10"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M50 0V250M100 0V250M150 0V250M200 0V250M250 0V250M300 0V250M350 0V250"/></g>
+          <rect x="140" y="30" width="120" height="190" rx="12" fill="#f2f2f2"/><rect x="143" y="33" width="114" height="184" rx="10" fill="none" stroke="#d6d6d6"/>
+          <circle cx="200" cy="52" r="5" fill="#bbb"/><circle cx="200" cy="198" r="5" fill="#bbb"/>
+          <rect x="176" y="88" width="48" height="74" rx="8" fill="#d4d4d8"/>
+          <path d="M200 125 L168 70" stroke="#ffd200" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M200 125 L232 70" stroke="#ffd200" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <path d="M175 82 A50 50 0 0 1 225 82" fill="none" stroke="#ffd200" stroke-width="3"/>
+          <g transform="rotate(-20 200 125)"><rect x="188" y="74" width="24" height="56" rx="8" fill="#e21833"/></g>
+          <text x="278" y="74" fill="#ffd200" font-family="Inter,Arial" font-weight="600" font-size="18">angle limit</text>
+        </svg>
       </div>
-      <div class="body">
+      <div class="pbody">
         <div class="tags"><span class="tag p">Personal project</span><span class="tag p">CAD</span></div>
         <h3>Light Switch with Angle Limits</h3>
-        <p>A working CAD model of a light switch where the toggle can only rotate between set angle limits, just like a real switch.</p>
-        <div class="tools"><b>Tools:</b> CAD modeling, assemblies, angle-limit mates, 3D printing</div>
-        <details><summary>Project details</summary>
-          <h4>The goal</h4><p>Model a light switch that moves like the real thing: the toggle flips, but stops at its on and off positions.</p>
-          <h4>The design</h4><ul><li>Separate parts for the plate, housing, and toggle, put together as an assembly</li><li>Rotation boundaries so the toggle can't spin past its limits</li></ul>
-          <h4>What I learned</h4><ul><li>How to control motion in an assembly with mates and limits</li><li>Thinking about how parts move, not just how they look</li></ul>
-        </details>
+        <p>A working CAD assembly of a light switch where the toggle can only rotate between set limits, just like the real thing.</p>
+        <span class="go">View project</span>
       </div>
-    </article>
-
-    <article class="card soon">
-      <div class="plus">+</div>
-      <h3>Next project</h3>
-      <p>Coming soon. Building a robotic arm this spring.</p>
-    </article>
-
+    </a>
   </div>
-  <p class="note">Project write-ups are a starting draft. Swap in your own details, results, and photos.</p>
+  <p class="more">Next up: a robotic arm, starting this spring.</p>
 </div></section>
 
 <style>
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
-.sk{border:1px solid var(--line);border-radius:14px;padding:22px}
-.sk h3{font-size:19px;margin-bottom:14px}
+#skills{background:var(--panel);border-block:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
+.sk{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.sk h3{font-size:18px;margin-bottom:12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips span{padding:7px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:500}
+.chips span{padding:6px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:500}
 </style>
 <section class="band" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="skills">
     <div class="sk"><h3>CAD</h3><div class="chips"><span>SolidWorks</span><span>Onshape</span><span>Fusion 360</span></div></div>
-    <div class="sk"><h3>Build and prototype</h3><div class="chips"><span>3D printing</span><span>Manufacturing</span><span>Assembly</span></div></div>
+    <div class="sk"><h3>Build and prototype</h3><div class="chips"><span>3D printing</span><span>Assembly</span><span>Wiring</span></div></div>
     <div class="sk"><h3>Analysis</h3><div class="chips"><span>MATLAB</span></div></div>
     <div class="sk"><h3>People</h3><div class="chips"><span>Teamwork</span><span>Problem solving</span></div></div>
   </div>
 </div></section>
+</main>
+
+<!-- ================= OTV PAGE ================= -->
+<style>
+.phead{background:var(--dark);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+.back{display:inline-flex;align-items:center;gap:8px;color:#cfcfcf;text-decoration:none;font-weight:600;font-size:15px;min-height:40px;margin-bottom:10px}
+.back:hover{color:#fff}
+.phead h1{font-size:clamp(34px,5vw,56px);margin-top:8px}
+.phead p{color:#d2d2d2;font-size:17px;max-width:64ch;margin:14px 0 0}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#ffffff22;border:1px solid #ffffff22;border-radius:14px;overflow:hidden;margin-top:26px;max-width:860px}
+.kf div{background:#1c1c1f;padding:14px 16px}
+.kf small{display:block;color:#9a9a9a;font-size:13px}
+.kf b{font:600 17px "Space Grotesk",sans-serif}
+.dark{background:var(--dark);color:#fff}
+.dark .lede{color:#cfcfcf}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;margin-top:22px}
+@media(max-width:900px){.viewer{grid-template-columns:1fr}}
+.stage{position:relative;height:clamp(340px,52vw,600px);border-radius:16px;overflow:hidden;background:#e7e9ec;border:1px solid #ffffff22}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage .msg{position:absolute;inset:0;display:grid;place-items:center;color:#333;font-weight:600;text-align:center;padding:20px}
+.hint{position:absolute;left:12px;bottom:12px;background:#141414d9;color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.plist button{font:600 14px Inter,sans-serif;color:#e6e6e6;background:#ffffff12;border:1px solid #ffffff2a;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.plist button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.info{background:#1d1d20;border:1px solid #ffffff22;border-radius:14px;padding:18px}
+.info h3{font-size:20px;margin-bottom:6px}
+.info p{margin:0;color:#cfcfcf;font-size:15px}
+.ctrl{background:#1d1d20;border:1px solid #ffffff22;border-radius:14px;padding:16px;display:grid;gap:12px}
+.ctrl label{font-size:14px;color:#cfcfcf;display:flex;justify-content:space-between;gap:10px}
+.ctrl label b{color:#fff;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{color:#fff;min-height:40px;font-size:14px;padding:0 14px;border-color:#ffffff55}
+.hud{position:absolute;left:12px;top:12px;right:12px;display:flex;pointer-events:none}
+.pill{background:#141414e6;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;max-width:100%}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--red);width:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ctl .btn{color:#fff}
+.seg{display:flex;border:2px solid #ffffff55;border-radius:999px;overflow:hidden;margin-left:auto}
+.seg button{background:none;border:0;color:#ddd;font:600 15px Inter,sans-serif;padding:0 16px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#141414}
+@media(max-width:600px){.seg{margin-left:0;width:100%}.seg button{flex:1;padding:0 6px}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+.how h3{font-size:19px;margin-bottom:8px}
+.how ul{margin:0;padding-left:18px;color:var(--soft)}
+.how li+li{margin-top:6px}
+.how p{margin:0;color:var(--soft)}
+.photo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:24px}
+.photo img{width:100%;border-radius:16px;display:block}
+.photo p{color:var(--soft);margin:0}
+@media(max-width:760px){.photo{grid-template-columns:1fr}}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
+.note{font-size:13px;color:#9a9a9a;margin-top:14px}
+</style>
+<main id="otv" hidden>
+  <header class="band phead"><div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <div class="tags"><span class="tag">Class project</span><span class="tag">ENES100</span><span class="tag">Fall 2026</span></div>
+    <h1>Over Terrain Vehicle</h1>
+    <p>For ENES100, our team of eight built an autonomous vehicle that drives itself across a 4 × 2 m arena, finds a data pylon, lowers metal probes into it to read its data, and gets past the obstacles to the finish.</p>
+    <div class="kf"><div><small>Course</small><b>ENES100</b></div><div><small>Mission</small><b>Data Extraction</b></div><div><small>Team</small><b>8 people</b></div><div><small>Tools</small><b>SolidWorks, Arduino</b></div></div>
+  </div></header>
+
+  <section class="band dark" style="padding-top:8px"><div class="wrap">
+    <h2>Explore the OTV in 3D</h2>
+    <p class="lede">Drag to spin it, pinch or scroll to zoom. Pick a part to jump to it and see what it does.</p>
+    <div class="viewer">
+      <div class="stage" id="stageA"><div class="msg">Loading 3D model…</div><div class="hint" id="hintA">Drag to rotate</div></div>
+      <div class="side">
+        <div class="plist" id="plist" role="group" aria-label="OTV parts"></div>
+        <div class="info" id="info"><h3>The whole OTV</h3><p>Pick a part above to zoom in on it.</p></div>
+        <div class="ctrl">
+          <label for="armR">Actuator travel <b id="armV">0 mm</b></label>
+          <input type="range" id="armR" min="0" max="100" value="0">
+          <div class="row"><button class="btn" id="spin" type="button">Stop spinning</button><button class="btn" id="resetA" type="button">Reset view</button></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><h3>The goal</h3><p>Drive itself from the landing zone to the mission site, read the data hidden in the pylon, then cross the obstacle field and get over the log to the finish, all with no one touching it.</p></div>
+      <div><h3>The design</h3><ul><li>8 × 10 in plywood base</li><li>Two 30 RPM gear motors drive the front wheels, with rubber bands on the tires for grip</li><li>Two omni wheels in back so it can turn in place</li><li>A 3D-printed tower holding a 100 mm linear actuator that lowers metal contact probes into the pylon</li><li>Ultrasonic sensor up front and a marker on top for the overhead camera</li><li>Arduino, L298N motor driver, and LiPo battery on board</li></ul></div>
+      <div><h3>My role</h3><ul><li>Modeled the vehicle in SolidWorks with the team</li><li>Helped choose the arm and wheel layout</li></ul></div>
+      <div><h3>What I learned</h3><ul><li>Taking a team of beginners from zero to a working robot</li><li>Designing around real limits: size, weight, and the parts we could get</li></ul></div>
+    </div>
+    <div class="photo">
+      <img src="otv-photo.jpg" alt="The real OTV from above: L298N motor driver, battery bag, wiring, and a front drive wheel wrapped in rubber bands" loading="lazy">
+      <p>The real OTV. The red board is the L298N motor driver, the silver bag holds the LiPo battery, and the rubber bands on the front tires give extra grip on the arena and the log.</p>
+    </div>
+  </div></section>
+
+  <section class="band dark"><div class="wrap">
+    <h2>Watch it run the course</h2>
+    <p class="lede">A simulation of one run on the arena: drive to the pylon, read its data, weave past the blocks, and climb the log.</p>
+    <div class="stage" id="stageB" style="margin-top:22px">
+      <div class="msg">Loading course…</div>
+      <div class="hud"><div class="pill"><i></i><span id="status">Ready in the landing zone</span></div></div>
+      <div class="bar" id="bar"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn main" id="play" type="button">Pause</button>
+      <button class="btn" id="restart" type="button">Restart</button>
+      <div class="seg" role="group" aria-label="Camera view">
+        <button type="button" data-v="chase" aria-pressed="true">Follow</button>
+        <button type="button" data-v="orbit" aria-pressed="false">Orbit</button>
+        <button type="button" data-v="top" aria-pressed="false">Overhead camera</button>
+      </div>
+    </div>
+    <p class="note">Course layout and route are based on photos and shown as one example run.</p>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap next">
+    <a class="btn" href="#projects">← All projects</a><a class="btn main" href="#light-switch">Next: Light Switch →</a>
+  </div></section>
+</main>
+
+<!-- ================= LIGHT SWITCH PAGE ================= -->
+<main id="light-switch" hidden>
+  <header class="band phead"><div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <div class="tags"><span class="tag p">Personal project</span><span class="tag p">CAD</span></div>
+    <h1>Light Switch with Angle Limits</h1>
+    <p>A working CAD model of a light switch. The toggle flips like a real one, but it can only rotate between set angle limits, so it stops at its on and off positions.</p>
+    <div class="kf"><div><small>Type</small><b>Personal project</b></div><div><small>Focus</small><b>Assemblies and motion</b></div><div><small>Tool</small><b>CAD</b></div></div>
+  </div></header>
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="how">
+      <div><h3>The goal</h3><p>Model a light switch that moves like the real thing: the toggle flips, but stops at its on and off positions.</p></div>
+      <div><h3>The design</h3><ul><li>Separate parts for the plate, housing, and toggle, put together as an assembly</li><li>Rotation limits so the toggle can't spin past its stops</li></ul></div>
+      <div><h3>What I learned</h3><ul><li>Controlling motion in an assembly with mates and limits</li><li>Thinking about how parts move, not just how they look</li></ul></div>
+    </div>
+    <p class="note" style="color:var(--soft)">CAD screenshots and a motion clip coming soon.</p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap next">
+    <a class="btn" href="#otv">← Previous: OTV</a><a class="btn main" href="#projects">All projects</a>
+  </div></section>
+</main>
 
 <style>
 .contact{background:var(--red);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .contact p{color:#ffe3e7;font-size:17px;max-width:48ch}
-.rows{display:grid;gap:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff1f;border-radius:12px;padding:14px 18px;min-height:56px}
-.row b{font-family:"Space Grotesk",sans-serif}
-.row a,.row span{color:#fff;overflow-wrap:anywhere}
-.contact .btn{border-color:#fff;color:#fff}
+.rows{display:grid;gap:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff1f;border-radius:12px;padding:14px 18px;min-height:54px}
+.crow b{font-family:"Space Grotesk",sans-serif}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 footer{background:var(--dark);color:#aaa;text-align:center;padding:22px 16px;font-size:14px}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <div><h2>Let's build something.</h2><p>I'm looking for Summer 2027 internships in mechanical design, manufacturing, or robotics. Reach out anytime.</p></div>
   <div class="rows">
-    <div class="row"><b>Email</b><span>add your email</span></div>
-    <div class="row"><b>LinkedIn</b><span>add your LinkedIn link</span></div>
-    <div class="row"><b>Resume</b><span>add a link to your resume PDF</span></div>
+    <div class="crow"><b>Email</b><span>add your email</span></div>
+    <div class="crow"><b>LinkedIn</b><span>add your LinkedIn link</span></div>
+    <div class="crow"><b>Resume</b><span>add a link to your resume PDF</span></div>
   </div>
 </div></section>
 <footer>© 2026 Oliver Capozzi · Mechanical Engineering, University of Maryland</footer>
 
+<script>
+{
+/* ---------- simple page routing: #otv and #light-switch are project pages ---------- */
+const pages=['home','otv','light-switch'],titles={home:'Oliver Capozzi | Engineering',otv:'Over Terrain Vehicle | Oliver Capozzi','light-switch':'Light Switch | Oliver Capozzi'};
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const page=pages.includes(h)&&h!=='home'?h:'home';
+  pages.forEach(p=>{document.getElementById(p).hidden=p!==page});
+  document.title=titles[page];
+  if(page==='home'&&h){const el=document.getElementById(h);if(el){el.scrollIntoView();return}}
+  window.scrollTo(0,0);
+  window.dispatchEvent(new CustomEvent('pagechange',{detail:page}));
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const stage=document.getElementById('stage'),msg=stage.querySelector('.msg');
-function fail(t){msg.textContent=t;msg.style.display='grid'}
-if(!window.THREE||!THREE.OrbitControls){fail('The 3D view could not load. Check your connection and refresh.')}
-else{try{initSim()}catch(err){console.error(err);fail('Your browser could not start the 3D view.')}}
-
-function initSim(){
-const T3=THREE;
+const sA=document.getElementById('stageA'),sB=document.getElementById('stageB');
+function fail(st,t){const m=st.querySelector('.msg');m.textContent=t;m.style.display='grid'}
+const ok=!!(window.THREE&&THREE.OrbitControls);
+if(!ok){fail(sA,'The 3D view could not load. Check your connection and refresh.');fail(sB,'The 3D view could not load. Check your connection and refresh.')}
+const T3=window.THREE;
+if(ok){
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const renderer=new T3.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.setSize(stage.clientWidth,stage.clientHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T3.PCFSoftShadowMap;
-renderer.outputEncoding=T3.sRGBEncoding;
-stage.insertBefore(renderer.domElement,stage.firstChild);
-msg.style.display='none';
 
-const scene=new T3.Scene();
-scene.background=new T3.Color(0xdfe2e5);scene.fog=new T3.Fog(0xdfe2e5,7,16);
-const camera=new T3.PerspectiveCamera(42,stage.clientWidth/stage.clientHeight,0.01,60);
-camera.position.set(-3.2,2.4,2.6);
-const controls=new T3.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.48;controls.minDistance=0.25;controls.maxDistance=8;controls.enabled=false;
-
-scene.add(new T3.HemisphereLight(0xffffff,0x8a8a80,0.72));
-const sun=new T3.DirectionalLight(0xffffff,0.9);sun.position.set(1.5,5,2.5);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:1.6,bottom:-1.6,near:1,far:12});sun.shadow.bias=-0.0003;sun.shadow.camera.updateProjectionMatrix();
-scene.add(sun);
-const fill=new T3.DirectionalLight(0xffffff,0.25);fill.position.set(-3,2,-2);scene.add(fill);
-
+let TAG=null,PARTS=null;
 const M=(c,o)=>new T3.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o||{}));
-function mesh(geo,mat,parent,x,y,z){const m=new T3.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+function mesh(geo,mat,parent,x,y,z){const m=new T3.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);if(PARTS&&TAG)(PARTS[TAG]||(PARTS[TAG]=[])).push(m);return m}
 const box=(w,h,d,mat,p,x,y,z)=>mesh(new T3.BoxGeometry(w,h,d),mat,p,x,y,z);
 const cyl=(r,h,mat,p,x,y,z,seg)=>mesh(new T3.CylinderGeometry(r,r,h,seg||24),mat,p,x,y,z);
-const aniso=renderer.capabilities.getMaxAnisotropy();
+const aniso=8;
 function tex(c){const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;t.anisotropy=aniso;return t}
 function canvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return tex(c)}
 function aruco(g,x,y,s,bits){g.fillStyle='#fff';g.fillRect(x-s*.62,y-s*.62,s*1.24,s*1.24);g.fillStyle='#000';g.fillRect(x-s/2,y-s/2,s,s);const c=s/6;g.fillStyle='#fff';bits.forEach((r,i)=>r.forEach((b,j)=>{if(b)g.fillRect(x-s/2+c*(j+1),y-s/2+c*(i+1),c+.6,c+.6)}))}
 const BITS=[[[0,1,1,0],[0,1,0,0],[1,1,1,0],[0,0,1,1]],[[1,0,0,1],[1,1,0,0],[0,1,1,1],[0,0,1,0]],[[0,0,1,1],[1,0,1,0],[1,1,0,0],[0,1,0,1]],[[1,1,0,0],[0,1,0,1],[1,0,0,1],[1,1,1,0]]];
 
+
+const HOLE={x:-1.45,z:-0.45},LAND={x:-1.45,z:0.55},LOGX=1.3,LOGR=0.055;
+/* ---------- textures for the OTV ---------- */
+const plyTop=canvas(512,410,(g,w,h)=>{g.fillStyle='#e2c9a0';g.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){g.strokeStyle='rgba(150,105,55,'+(.05+rnd()*.12)+')';g.lineWidth=.6+rnd()*1.8;g.beginPath();const y=rnd()*h;g.moveTo(0,y);
+    for(let x=0;x<=w;x+=64)g.quadraticCurveTo(x+32,y+rnd()*14-7,x+64,y+rnd()*10-5);g.stroke()}
+  g.fillStyle='rgba(120,80,40,.55)';g.beginPath();g.ellipse(330,250,9,5,.2,0,7);g.fill();
+  g.fillStyle='#6b5434';[[30,40],[52,40],[30,370],[52,370],[470,60],[480,350],[440,350],[455,70],[250,30],[270,380]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4,0,7);g.fill()})});
+const plySide=canvas(256,32,(g,w,h)=>{['#e8d2ac','#c9a874','#e3cba2','#b8945e','#e6cfa6','#c7a46d','#e2c99d'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/7,w,h/7+1)})});
+const weave=canvas(256,256,(g,w,h)=>{g.fillStyle='#b7bbc0';g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=4){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,y,w,1.5)}for(let x=0;x<w;x+=6){g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x,0,1.5,h)}});
+const weaveTop=canvas(256,256,(g,w,h)=>{g.fillStyle='#b7bbc0';g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=4){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,y,w,1.5)}
+  g.fillStyle='#1c1c1c';g.font='italic 800 34px Arial';g.textAlign='center';g.fillText('RACEPOW',128,110);
+  g.font='italic 22px "Comic Sans MS", cursive';g.fillStyle='#2b2b2b';g.fillText('It belongs to',128,160);g.fillText('ENES100 Lab',128,188)});
+const bbTex=canvas(512,170,(g,w,h)=>{g.fillStyle='#f4f4f1';g.fillRect(0,0,w,h);
+  g.fillStyle='#d8d8d4';g.fillRect(0,82,w,6);
+  [[8,'#d33'],[22,'#36c'],[148,'#d33'],[162,'#36c']].forEach(([y,c])=>{g.fillStyle=c;g.fillRect(6,y-1,w-12,1.5)});
+  g.fillStyle='#6d6d6a';for(let x=14;x<w-8;x+=8.2){[13,18,155,160].forEach(y=>g.fillRect(x,y-1.5,3,3));for(let r=0;r<5;r++){g.fillRect(x,34+r*9,3,3);g.fillRect(x,96+r*9,3,3)}}});
+const labelTex=canvas(64,256,(g,w,h)=>{g.fillStyle='#f4f4f4';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-Math.PI/2);g.textAlign='center';
+  g.fillStyle='#d81f26';g.font='900 22px Arial';g.fillText('DC HOUSE',-40,-8);g.fillStyle='#1d3f8f';g.font='700 13px Arial';g.fillText('Mini Linear Actuator',-40,10);
+  g.fillStyle='#222';g.font='12px Arial';g.fillText('3.9 in (100mm) stroke',-40,26);g.strokeStyle='#222';g.strokeRect(70,-14,38,28);g.font='700 12px Arial';g.fillText('100',89,4);g.restore()});
+
+function buildArena(scene){
 /* ---------- floor + arena (4 m x 2 m) ---------- */
 mesh(new T3.PlaneGeometry(40,40),M(0xb7b8b3,{roughness:1}),scene,0,-0.012,0).rotation.x=-Math.PI/2;
-const HOLE={x:-1.45,z:-0.45},LAND={x:-1.45,z:0.55},LOGX=1.3,LOGR=0.055;
 const matTex=canvas(2048,1024,(g)=>{
   const P=512,X=x=>(x+2)*P,Z=z=>(z+1)*P;
   g.fillStyle='#4a4b4e';g.fillRect(0,0,2048,1024);
@@ -350,31 +435,13 @@ let pylonDisplay;
   cyl(.0055,.006,M(0x1f5fd6,{roughness:.3}),sw,PR+.003,.02,-.012,16).rotation.z=Math.PI/2;
 }
 
-/* ---------- textures for the OTV ---------- */
-const plyTop=canvas(512,410,(g,w,h)=>{g.fillStyle='#e2c9a0';g.fillRect(0,0,w,h);
-  for(let i=0;i<60;i++){g.strokeStyle='rgba(150,105,55,'+(.05+rnd()*.12)+')';g.lineWidth=.6+rnd()*1.8;g.beginPath();const y=rnd()*h;g.moveTo(0,y);
-    for(let x=0;x<=w;x+=64)g.quadraticCurveTo(x+32,y+rnd()*14-7,x+64,y+rnd()*10-5);g.stroke()}
-  g.fillStyle='rgba(120,80,40,.55)';g.beginPath();g.ellipse(330,250,9,5,.2,0,7);g.fill();
-  g.fillStyle='#6b5434';[[30,40],[52,40],[30,370],[52,370],[470,60],[480,350],[440,350],[455,70],[250,30],[270,380]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4,0,7);g.fill()})});
-const plySide=canvas(256,32,(g,w,h)=>{['#e8d2ac','#c9a874','#e3cba2','#b8945e','#e6cfa6','#c7a46d','#e2c99d'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/7,w,h/7+1)})});
-const weave=canvas(256,256,(g,w,h)=>{g.fillStyle='#b7bbc0';g.fillRect(0,0,w,h);
-  for(let y=0;y<h;y+=4){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,y,w,1.5)}for(let x=0;x<w;x+=6){g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x,0,1.5,h)}});
-const weaveTop=canvas(256,256,(g,w,h)=>{g.fillStyle='#b7bbc0';g.fillRect(0,0,w,h);
-  for(let y=0;y<h;y+=4){g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,y,w,1.5)}
-  g.fillStyle='#1c1c1c';g.font='italic 800 34px Arial';g.textAlign='center';g.fillText('RACEPOW',128,110);
-  g.font='italic 22px "Comic Sans MS", cursive';g.fillStyle='#2b2b2b';g.fillText('It belongs to',128,160);g.fillText('ENES100 Lab',128,188)});
-const bbTex=canvas(512,170,(g,w,h)=>{g.fillStyle='#f4f4f1';g.fillRect(0,0,w,h);
-  g.fillStyle='#d8d8d4';g.fillRect(0,82,w,6);
-  [[8,'#d33'],[22,'#36c'],[148,'#d33'],[162,'#36c']].forEach(([y,c])=>{g.fillStyle=c;g.fillRect(6,y-1,w-12,1.5)});
-  g.fillStyle='#6d6d6a';for(let x=14;x<w-8;x+=8.2){[13,18,155,160].forEach(y=>g.fillRect(x,y-1.5,3,3));for(let r=0;r<5;r++){g.fillRect(x,34+r*9,3,3);g.fillRect(x,96+r*9,3,3)}}});
-const labelTex=canvas(64,256,(g,w,h)=>{g.fillStyle='#f4f4f4';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.rotate(-Math.PI/2);g.textAlign='center';
-  g.fillStyle='#d81f26';g.font='900 22px Arial';g.fillText('DC HOUSE',-40,-8);g.fillStyle='#1d3f8f';g.font='700 13px Arial';g.fillText('Mini Linear Actuator',-40,10);
-  g.fillStyle='#222';g.font='12px Arial';g.fillText('3.9 in (100mm) stroke',-40,26);g.strokeStyle='#222';g.strokeRect(70,-14,38,28);g.font='700 12px Arial';g.fillText('100',89,4);g.restore()});
-
+return {pylonDisplay,dispOn,dispOff};
+}
 /* ---------- the OTV (front = +x, meters) ---------- */
-const RF=0.06,RR=0.05,AXF=0.09,AXR=-0.11,TRACK=0.132,ARMX=0.195,BASEB=0.078,BASET=0.09;
+const RF=0.06,RR=0.05,AXF=0.09,AXR=-0.11,TRACK=0.132,ARMX=0.185,BASEB=0.078,BASET=0.09;
 const FOOT0=0.177,EMAX=0.095;
-function buildOTV(){
+function buildOTV(parts){
+  PARTS=parts||null;TAG='base';
   const g=new T3.Group();
   const blk=M(0x141414,{roughness:.5}),white=M(0xf3f3f0,{roughness:.55}),green=M(0x2f9a49,{roughness:.5}),
         silver=M(0xd2d5d8,{metalness:.9,roughness:.28}),purple=M(0x5c4857,{roughness:.6}),rubber=M(0x1a1a1a,{roughness:.9}),
@@ -389,6 +456,7 @@ function buildOTV(){
   const wheels=[];
   /* front drive wheels: lugged tire, spoked rim, rubber bands */
   function driveWheel(s){
+    TAG='drive';
     const w=new T3.Group();w.position.set(AXF,RF,s*TRACK);g.add(w);
     cyl(.051,.05,rubber,w,0,0,0,32).rotation.x=Math.PI/2;
     for(let i=0;i<22;i++){const a=i/22*Math.PI*2,lg=new T3.Group();lg.rotation.z=a;w.add(lg);
@@ -416,6 +484,7 @@ function buildOTV(){
   /* rear omni wheels in purple clevis brackets */
   const rollerGeo=new T3.LatheGeometry([0,.25,.5,.75,1].map((t,i,a)=>{const y=-.012+.024*t,u=(t-.5)*2;return new T3.Vector2(.0128-.0042*u*u,y)}),14);
   function omniWheel(s){
+    TAG='omni';
     const w=new T3.Group();w.position.set(AXR,RR,s*.135);g.add(w);
     const gray=M(0x9fa0a0,{roughness:.6}),hub=M(0x161616,{roughness:.45});
     [-.0105,.0105].forEach(dz=>cyl(.034,.008,hub,w,0,0,dz,24).rotation.x=Math.PI/2);
@@ -431,16 +500,19 @@ function buildOTV(){
   }
   [1,-1].forEach(s=>{driveWheel(s);omniWheel(s)});
   /* front ultrasonic in white holder */
+  TAG='sensor';
   box(.012,.026,.056,white,g,.126,BASEB-.012,0);box(.002,.022,.046,M(0x2a63b8),g,.133,BASEB-.012,0);
   [-.013,.013].forEach(z=>{cyl(.0082,.012,silver,g,.14,BASEB-.013,z,18).rotation.z=Math.PI/2;cyl(.0062,.001,M(0x222222),g,.1462,BASEB-.013,z,16).rotation.z=Math.PI/2});
   /* green 3D-printed tower */
+  TAG='tower';
   box(.06,.006,.062,green,g,.104,BASET+.003,0);[[.082,.022],[.082,-.022],[.126,.022]].forEach(([x,z])=>cyl(.0035,.003,blk,g,x,BASET+.0075,z,10));
   const colH=.31-BASET;
   box(.004,colH,.045,green,g,.087,BASET+colH/2,0);box(.004,colH,.045,green,g,.123,BASET+colH/2,0);
   box(.04,colH,.004,green,g,.105,BASET+colH/2,.0205);box(.04,colH,.004,green,g,.105,BASET+colH/2,-.0205);
-  box(.162,.026,.046,green,g,.136,.323,0);
+  box(.15,.026,.046,green,g,.13,.323,0);
   const fil=new T3.Shape();fil.moveTo(.085,.235);fil.lineTo(.085,.31);fil.lineTo(.055,.31);fil.quadraticCurveTo(.082,.302,.085,.235);
   mesh(new T3.ExtrudeGeometry(fil,{depth:.04,bevelEnabled:false}),green,g,0,0,-.02);
+  TAG='actuator';
   /* linear actuator: black motor housing on top, square aluminum tube below the cap */
   box(.03,.092,.028,blk,g,ARMX,.336+.046,0);
   const lab=mesh(new T3.PlaneGeometry(.02,.08),new T3.MeshStandardMaterial({map:labelTex,roughness:.6}),g,ARMX+.0151,.38,0);lab.rotation.y=Math.PI/2;
@@ -458,10 +530,12 @@ function buildOTV(){
     const t=box(.02,.012,.004,blueTape,car,(i-1)*.004,y+.004,.021);t.rotation.z=(rnd()-.5)*.6});
   box(.03,.02,.004,blueTape,car,0,.004,.0205).rotation.z=.2;box(.012,.03,.005,blueTape,car,.008,.075,.0205);
   /* marker on popsicle sticks */
+  TAG='marker';
   [-.012,.012].forEach(z=>box(.13,.003,.011,M(0xe2c290,{roughness:.8}),g,.045,.3375,z));
   const mc=document.createElement('canvas');mc.width=mc.height=256;const mg=mc.getContext('2d');mg.fillStyle='#fff';mg.fillRect(0,0,256,256);aruco(mg,128,128,170,BITS[0]);mg.fillStyle='#333';mg.font='14px Arial';mg.fillText('ID 13',12,250);
   const mk=mesh(new T3.PlaneGeometry(.1,.1),new T3.MeshStandardMaterial({map:tex(mc),roughness:.85,side:T3.DoubleSide}),g,-.01,.3405,0);mk.rotation.x=-Math.PI/2;mk.rotation.z=-Math.PI/2;
   /* electronics */
+  TAG='electronics';
   const bb=mesh(new T3.BoxGeometry(.165,.0085,.055),[white,white,new T3.MeshStandardMaterial({map:bbTex,roughness:.6}),white,white,white],g,-.015,BASET+.0043,-.063);bb.rotation.y=.12;
   box(.068,.0016,.053,M(0x1d5bb0,{roughness:.45}),g,-.074,BASET+.006,-.008);
   box(.04,.0085,.0025,blk,g,-.074,BASET+.011,-.032);box(.05,.0085,.0025,blk,g,-.074,BASET+.011,.016);
@@ -472,6 +546,7 @@ function buildOTV(){
   box(.016,.014,.024,blk,g,.046,BASET+.013,.053);for(let i=0;i<5;i++)box(.0018,.022,.024,blk,g,.039+i*.0035,BASET+.018,.053);
   [[.062,.07],[.072,.07]].forEach(([x,z])=>cyl(.004,.01,M(0x222222,{roughness:.35}),g,x,BASET+.012,z,12));
   [[.056,.036,.016],[.075,.05,.008],[.075,.062,.008],[.036,.074,.012]].forEach(([x,z,w])=>box(.008,.009,w,M(0x2a6fd6,{roughness:.4}),g,x,BASET+.011,z));
+  TAG='battery';
   const bat=mesh(new T3.BoxGeometry(.105,.07,.074),[new T3.MeshStandardMaterial({map:weave,roughness:.55,metalness:.3}),new T3.MeshStandardMaterial({map:weave,roughness:.55,metalness:.3}),
     new T3.MeshStandardMaterial({map:weaveTop,roughness:.55,metalness:.3}),M(0x999999),new T3.MeshStandardMaterial({map:weave,roughness:.55,metalness:.3}),new T3.MeshStandardMaterial({map:weave,roughness:.55,metalness:.3})],g,-.054,BASET+.035,.056);
   bat.rotation.y=.05;
@@ -481,6 +556,7 @@ function buildOTV(){
   box(.03,.012,.016,M(0xf2f2f2,{roughness:.4}),g,-.004,BASET+.008,.085);
   const clip=box(.016,.022,.014,M(0x2457d6,{roughness:.5}),g,-.1,BASET+.011,.097);
   /* wires */
+  TAG='electronics';
   const wc=[0xe53935,0xfdd835,0x1e88e5,0x43a047,0xfb8c00,0x8e24aa,0x111111,0xf5f5f5,0x6d4c41];
   const pins=[[-.06,-.06],[-.03,-.065],[0,-.07],[.03,-.06],[.05,-.055],[-.08,-.05]].map(p=>new T3.Vector3(p[0],BASET+.009,p[1]));
   const ends=[[.05,BASET+.012,.04],[.07,BASET+.012,.045],[-.074,BASET+.012,-.03],[-.06,BASET+.012,.012],[.128,BASEB-.002,0],[.105,.2,.024],[-.04,BASET+.012,.0],[.06,BASET+.012,.07],[-.1,BASET+.022,.097],[-.02,BASET+.07,.02]];
@@ -494,9 +570,108 @@ function buildOTV(){
   wire(new T3.Vector3(.045,BASET+.012,-.04),new T3.Vector3(AXF,RF+.01,-.04),0xe53935,.02);
   wire(new T3.Vector3(-.03,BASET+.07,.03),new T3.Vector3(.03,BASET+.012,.06),0xfb8c00,.05);
   wire(new T3.Vector3(-.1,BASET+.022,.097),new T3.Vector3(-.06,BASET+.075,.03),0xfdd835,.05);
+  PARTS=null;TAG=null;
   return {g,wheels,rod,car};
 }
-const otv=buildOTV();otv.g.rotation.order='YZX';scene.add(otv.g);
+
+
+/* ---------- shared renderer setup ---------- */
+function makeView(stage,bg){
+  const renderer=new T3.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(stage.clientWidth||600,stage.clientHeight||400);
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T3.PCFSoftShadowMap;renderer.outputEncoding=T3.sRGBEncoding;
+  stage.insertBefore(renderer.domElement,stage.firstChild);stage.querySelector('.msg').style.display='none';
+  const scene=new T3.Scene();scene.background=new T3.Color(bg);
+  const camera=new T3.PerspectiveCamera(42,(stage.clientWidth||600)/(stage.clientHeight||400),0.01,60);
+  const controls=new T3.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+  const v={stage,renderer,scene,camera,controls,visible:true,tick:null};
+  new IntersectionObserver(es=>{v.visible=es[0].isIntersecting}).observe(stage);
+  new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(stage);
+  return v;
+}
+const views=[];
+
+/* ---------- viewer A: the OTV on a turntable, part by part ---------- */
+const PARTINFO=[
+  ['all','Whole OTV','The whole OTV','About 10 × 8 in at the base and about 17 in tall to the top of the actuator. Pick a part to zoom in on it.'],
+  ['drive','Drive wheels','Front drive wheels','Two 30 RPM gear motors in white 3D-printed mounts turn the front wheels through brass axles. Rubber bands wrapped around the lugged tires add grip for climbing the log.'],
+  ['omni','Omni wheels','Rear omni wheels','Two free-spinning omni wheels held in purple 3D-printed brackets on threaded rod. Their small side rollers let the OTV turn in place while the front wheels steer.'],
+  ['actuator','Actuator + probes','Linear actuator and probes','A DC House mini linear actuator with 100 mm of travel. It pushes a green carriage down into the pylon, where curled metal contact probes touch the copper lining to read the data. Try the slider.'],
+  ['tower','Tower','3D-printed tower','The green printed tower sits at the front edge. Its top arm holds the actuator out past the base so the probes can drop straight into the pylon, and it carries the marker up high.'],
+  ['sensor','Ultrasonic sensor','Front ultrasonic sensor','An ultrasonic sensor in a white printed holder under the front edge. It measures the distance to whatever is in front of the OTV.'],
+  ['marker','Marker','Marker on top','A printed marker on popsicle sticks. The arena’s overhead camera reads it to track where the OTV is and which way it is facing.'],
+  ['electronics','Electronics','Electronics','An Arduino runs the code, an L298N motor driver (red board, black heat sink) powers the motors, and a breadboard with jumper wires ties it all together.'],
+  ['battery','Battery','LiPo battery','A LiPo battery inside a fire-safe bag powers the motors and the actuator. A blue printed clip holds its connector at the back edge.'],
+  ['base','Base','Plywood base','A plywood base about 10 × 8 in. Bolts through the corners hold the motor mounts and wheel brackets underneath.']
+];
+let A=null;
+function initA(){
+  if(A||!ok)return;
+  const v=makeView(sA,0xe7e9ec);A=v;views.push(v);
+  const {scene,camera,controls}=v;
+  scene.add(new T3.HemisphereLight(0xffffff,0x8a8a80,.75));
+  const key=new T3.DirectionalLight(0xffffff,.95);key.position.set(.8,1.6,.9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-.5,right:.5,top:.5,bottom:-.5,near:.1,far:5});key.shadow.bias=-.0002;key.shadow.camera.updateProjectionMatrix();scene.add(key);
+  const rim=new T3.DirectionalLight(0xffffff,.35);rim.position.set(-1,.8,-1.2);scene.add(rim);
+  const disc=mesh(new T3.CircleGeometry(.62,64),M(0xd3d6da,{roughness:.95}),scene,0,0,0);disc.rotation.x=-Math.PI/2;disc.castShadow=false;
+  const ring=mesh(new T3.RingGeometry(.6,.62,64),M(0xe21833,{roughness:.6}),scene,0,.0005,0);ring.rotation.x=-Math.PI/2;
+  const grid=new T3.GridHelper(1.2,24,0xb9bdc3,0xc5c9ce);grid.position.y=.001;scene.add(grid);
+  const floor=mesh(new T3.PlaneGeometry(20,20),M(0xe7e9ec,{roughness:1}),scene,0,-.002,0);floor.rotation.x=-Math.PI/2;
+  const parts={};const otv=buildOTV(parts);scene.add(otv.g);
+  otv.g.position.x=-.04;otv.g.updateMatrixWorld(true);
+  const helper=new T3.Box3Helper(new T3.Box3(),0xe21833);helper.visible=false;scene.add(helper);
+  const home={pos:new T3.Vector3(.62,.42,.58),tgt:new T3.Vector3(.02,.16,0)};
+  camera.position.copy(home.pos);controls.target.copy(home.tgt);controls.minDistance=.12;controls.maxDistance=2.2;controls.maxPolarAngle=Math.PI*.49;
+  controls.autoRotate=true;controls.autoRotateSpeed=1.4;controls.update();
+  let fly=null;
+  function flyTo(pos,tgt){fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,k:0}}
+  const spinBtn=document.getElementById('spin');
+  function setSpin(on){controls.autoRotate=on;spinBtn.textContent=on?'Stop spinning':'Spin'}
+  spinBtn.addEventListener('click',()=>setSpin(!controls.autoRotate));
+  controls.addEventListener('start',()=>{setSpin(false);fly=null;document.getElementById('hintA').hidden=true});
+  const info=document.getElementById('info'),plist=document.getElementById('plist');
+  function select(id){
+    const p=PARTINFO.find(x=>x[0]===id);
+    info.innerHTML='';const h=document.createElement('h3');h.textContent=p[2];const t=document.createElement('p');t.textContent=p[3];info.append(h,t);
+    plist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===id)));
+    if(id==='all'){helper.visible=false;flyTo(home.pos.clone(),home.tgt.clone());return}
+    otv.g.updateMatrixWorld(true);
+    const bx=new T3.Box3();(parts[id]||[]).forEach(m=>bx.expandByObject(m));
+    helper.box.copy(bx).expandByScalar(.006);helper.visible=true;
+    const c=bx.getCenter(new T3.Vector3()),sz=bx.getSize(new T3.Vector3()).length();
+    const dir=camera.position.clone().sub(controls.target).normalize();
+    if(dir.y<.25){dir.y=.35;dir.normalize()}
+    const dist=Math.max(.16,sz*1.6);
+    setSpin(false);flyTo(c.clone().add(dir.multiplyScalar(dist)),c);
+  }
+  PARTINFO.forEach(p=>{const b=document.createElement('button');b.type='button';b.dataset.p=p[0];b.textContent=p[1];b.setAttribute('aria-pressed',String(p[0]==='all'));b.addEventListener('click',()=>select(p[0]));plist.append(b)});
+  document.getElementById('resetA').addEventListener('click',()=>{select('all');setSpin(true)});
+  const armR=document.getElementById('armR'),armV=document.getElementById('armV');
+  let armE=0;
+  armR.addEventListener('input',()=>{armE=armR.value/100*EMAX;armV.textContent=armR.value+' mm';
+    if(plist.querySelector('[aria-pressed=true]').dataset.p==='actuator'){otv.g.updateMatrixWorld(true);const bx=new T3.Box3();parts.actuator.forEach(m=>bx.expandByObject(m));helper.box.copy(bx).expandByScalar(.006)}});
+  v.tick=dt=>{
+    const footY=FOOT0-armE,len=.184-(footY+.004);otv.car.position.y=footY;otv.rod.scale.y=Math.max(.002,len);otv.rod.position.y=.184-Math.max(.002,len)/2;
+    if(fly){fly.k=Math.min(1,fly.k+dt/.9);const e=1-Math.pow(1-fly.k,3);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(fly.k>=1)fly=null}
+    controls.update();
+  };
+}
+
+/* ---------- viewer B: the course run ---------- */
+let B=null;
+function initB(){
+  if(B||!ok)return;
+  const v=makeView(sB,0xdfe2e5);B=v;views.push(v);
+  const {scene,camera,controls,renderer}=v;
+  scene.fog=new T3.Fog(0xdfe2e5,7,16);camera.position.set(-3.2,2.4,2.6);
+  controls.maxPolarAngle=Math.PI*.48;controls.minDistance=.25;controls.maxDistance=8;controls.enabled=false;
+  scene.add(new T3.HemisphereLight(0xffffff,0x8a8a80,.72));
+  const sun=new T3.DirectionalLight(0xffffff,.9);sun.position.set(1.5,5,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:1.6,bottom:-1.6,near:1,far:12});sun.shadow.bias=-.0003;sun.shadow.camera.updateProjectionMatrix();scene.add(sun);
+  const fill=new T3.DirectionalLight(0xffffff,.25);fill.position.set(-3,2,-2);scene.add(fill);
+  const {pylonDisplay,dispOn,dispOff}=buildArena(scene);
+  const otv=buildOTV();otv.g.rotation.order='YZX';scene.add(otv.g);
 
 /* ---------- route ---------- */
 const steps=[];
@@ -554,40 +729,46 @@ function camFollow(p,y,dt){
   else setFov(42);
   snap=false}
 
-/* ---------- loop ---------- */
-const statusEl=document.getElementById('status'),barEl=document.getElementById('bar'),playBtn=document.getElementById('play');
-let t=0,last=performance.now(),playing=true,onScreen=true,prev=null,lastLabel='',lastLit=null;
-playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play'});
-document.getElementById('restart').addEventListener('click',()=>{t=0;prev=null;playing=true;playBtn.textContent='Pause';snap=true});
-new IntersectionObserver(es=>{onScreen=es[0].isIntersecting}).observe(stage);
-const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(stage);
 
+
+  const statusEl=document.getElementById('status'),barEl=document.getElementById('bar'),playBtn=document.getElementById('play');
+  let t=0,playing=true,prev=null,lastLabel='',lastLit=null;
+  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play'});
+  document.getElementById('restart').addEventListener('click',()=>{t=0;prev=null;playing=true;playBtn.textContent='Pause';snap=true});
+  v.tick=dt=>{
+    if(playing){t+=dt;if(t>total){t=0;prev=null}}
+    const p=poseAt(t),c=Math.cos(p.h),s=Math.sin(p.h);
+    const hf=lift(p.x+AXF*c,p.z+AXF*s,RF),hr=lift(p.x+AXR*c,p.z+AXR*s,RR);
+    const pitch=Math.atan2(hf-hr,AXF-AXR),y=hr+(hf-hr)*(-AXR/(AXF-AXR));
+    otv.g.position.set(p.x,y,p.z);otv.g.rotation.set(0,-p.h,pitch);
+    if(prev){const ds=(p.x-prev.x)*c+(p.z-prev.z)*s,dh=norm(p.h-prev.h);otv.wheels.forEach(wh=>{wh.w.rotation.z-=(ds+dh*TRACK*wh.side)/wh.w.position.y})}
+    prev=p;
+    const footY=FOOT0-p.e,len=.184-(footY+.004);otv.car.position.y=footY;otv.rod.scale.y=Math.max(.002,len);otv.rod.position.y=.184-Math.max(.002,len)/2;
+    const lit=!!p.lit&&t<total-.05;
+    if(lit!==lastLit){pylonDisplay.material.map=lit?dispOn:dispOff;pylonDisplay.material.needsUpdate=true;lastLit=lit}
+    const label=hf>.003||hr>.003?'Climbing over the log':p.label;
+    if(label!==lastLabel){statusEl.textContent=label;lastLabel=label}
+    barEl.style.width=(t/total*100).toFixed(1)+'%';
+    camFollow(p,y,dt);
+    if(view==='orbit')controls.update();
+  };
+}
+
+/* ---------- one loop for both views ---------- */
+let last=performance.now(),looping=false;
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!onScreen||document.hidden)return;
-  if(playing){t+=dt;if(t>total){t=0;prev=null}}
-  const p=poseAt(t),c=Math.cos(p.h),s=Math.sin(p.h);
-  const hf=lift(p.x+AXF*c,p.z+AXF*s,RF),hr=lift(p.x+AXR*c,p.z+AXR*s,RR);
-  const pitch=Math.atan2(hf-hr,AXF-AXR),y=hr+(hf-hr)*(-AXR/(AXF-AXR));
-  otv.g.position.set(p.x,y,p.z);otv.g.rotation.set(0,-p.h,pitch);
-  if(prev){const ds=(p.x-prev.x)*c+(p.z-prev.z)*s,dh=norm(p.h-prev.h);
-    otv.wheels.forEach(wh=>{const r=wh.w.position.y;wh.w.rotation.z-=(ds+dh*TRACK*wh.side)/r})}
-  prev=p;
-  const footY=FOOT0-p.e,len=.184-(footY+.004);
-  otv.car.position.y=footY;otv.rod.scale.y=Math.max(.002,len);otv.rod.position.y=.184-Math.max(.002,len)/2;
-  const lit=!!p.lit&&t<total-.05;
-  if(lit!==lastLit){pylonDisplay.material.map=lit?dispOn:dispOff;pylonDisplay.material.needsUpdate=true;lastLit=lit}
-  const label=hf>.003||hr>.003?'Climbing over the log':p.label;
-  if(label!==lastLabel){statusEl.textContent=label;lastLabel=label}
-  barEl.style.width=(t/total*100).toFixed(1)+'%';
-  camFollow(p,y,dt);
-  if(view==='orbit')controls.update();
-  renderer.render(scene,camera);
+  if(document.hidden)return;
+  views.forEach(v=>{if(!v.visible||!v.stage.offsetParent)return;v.tick&&v.tick(dt);v.renderer.render(v.scene,v.camera)});
 }
-requestAnimationFrame(frame);
+function start(){if(!ok)return;try{initA();initB()}catch(err){console.error(err);fail(sA,'Your browser could not start the 3D view.')}
+  if(!looping){looping=true;requestAnimationFrame(frame)}}
+window.addEventListener('pagechange',e=>{if(e.detail==='otv')start()});
+if(location.hash==='#otv')start();
 }
 }
 </script>
+
 </body>
 </html>
