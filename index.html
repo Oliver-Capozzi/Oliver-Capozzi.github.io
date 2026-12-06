@@ -771,7 +771,7 @@ setView('chase');
 function setFov(f){if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}}
 function camFollow(p,y,dt){
   if(view==='chase'){
-    if(p.cam==='close'){want.set(HOLE.x-.34,.3,HOLE.z+.2);tmp.set(HOLE.x,.13,HOLE.z)}
+    if(p.cam==='close'){want.set(HOLE.x-.3,.27,HOLE.z-.34);tmp.set(HOLE.x+.01,.13,HOLE.z+.02)}
     else{const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.62,lz=-.5;want.set(p.x+lx*c-lz*s,.42+y,p.z+lx*s+lz*c);tmp.set(p.x+.15*c,.13+y,p.z+.15*s)}
     camera.position.lerp(want,snap?1:1-Math.exp(-dt*2.2));look.lerp(tmp,snap?1:1-Math.exp(-dt*3.2));camera.lookAt(look);setFov(42)}
   else if(view==='top'){const f=50,tf=Math.tan(f*Math.PI/360),hgt=Math.max(2.25/(tf*camera.aspect),1.2/tf);
