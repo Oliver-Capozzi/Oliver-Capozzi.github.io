@@ -752,7 +752,7 @@ function initB(){
 
   /* puck: sits in the pylon until the carriage grabs it, then rides under the carriage */
   const puck=new T3.Group();scene.add(puck);
-  cyl(.021,.012,M(0x161616,{roughness:.4}),puck,0,0,0,32);cyl(.012,.0125,M(0x2a2a2a,{roughness:.3,metalness:.4}),puck,0,0,0,24);
+  cyl(.025,.012,M(0x161616,{roughness:.4}),puck,0,0,0,32);cyl(.0253,.003,M(0xf2f2f2,{roughness:.5}),puck,0,0,0,32);cyl(.012,.0125,M(0x3a3a3a,{roughness:.3,metalness:.4}),puck,0,0,0,24);
   const PUCK_REST=new T3.Vector3(HOLE.x,.067,HOLE.z),pv=new T3.Vector3();
   /* ultrasonic scan beam */
   const beamMat=new T3.MeshBasicMaterial({color:0xff3344,transparent:true,opacity:.25,depthWrite:false});
@@ -771,7 +771,7 @@ setView('chase');
 function setFov(f){if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}}
 function camFollow(p,y,dt){
   if(view==='chase'){
-    if(p.cam==='close'){want.set(HOLE.x-.3,.27,HOLE.z-.34);tmp.set(HOLE.x+.01,.13,HOLE.z+.02)}
+    if(p.cam==='close'){want.set(HOLE.x-.44,.24,HOLE.z-.07);tmp.set(HOLE.x,.13,HOLE.z+.03)}
     else{const c=Math.cos(p.h),s=Math.sin(p.h),lx=-.62,lz=-.5;want.set(p.x+lx*c-lz*s,.42+y,p.z+lx*s+lz*c);tmp.set(p.x+.15*c,.13+y,p.z+.15*s)}
     camera.position.lerp(want,snap?1:1-Math.exp(-dt*2.2));look.lerp(tmp,snap?1:1-Math.exp(-dt*3.2));camera.lookAt(look);setFov(42)}
   else if(view==='top'){const f=50,tf=Math.tan(f*Math.PI/360),hgt=Math.max(2.25/(tf*camera.aspect),1.2/tf);
